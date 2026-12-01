@@ -38,20 +38,25 @@ Upstream `antigravity-themes` was built and tested on Windows 11. This repo fixe
 
 ## Quick Start (macOS)
 
-Requires **Node.js 22+** (`brew install node`). Zero npm dependencies to install.
+Requires **Node.js 22+** (`brew install node`). Zero npm dependencies — install in one command directly from GitHub:
 
 ```sh
-# 1. Clone or cd into this repo
+# Recommended on macOS: Signature-safe LaunchAgent + live Wallpaper Studio
+npx -y github:NotSusOk/antigravity-themes-mac install
+
+# Alternative: zero LaunchAgent (Antigravity Plugin Sidecar — runs only while Antigravity is open)
+npx -y github:NotSusOk/antigravity-themes-mac install --sidecar
+
+# Verify macOS setup
+npx -y github:NotSusOk/antigravity-themes-mac doctor
+```
+
+Or clone locally:
+
+```sh
+git clone https://github.com/NotSusOk/antigravity-themes-mac.git
 cd antigravity-themes-mac
-
-# 2. Recommended on macOS: Signature-safe LaunchAgent + live Wallpaper Studio
 node bin/cli.mjs install
-
-# (Alternative: zero LaunchAgent — runs only while Antigravity is open)
-node bin/cli.mjs install --sidecar
-
-# 3. Verify macOS setup
-node bin/cli.mjs doctor
 ```
 
 Once installed, open Antigravity Desktop and press **`⌥⌘W`** (or click the **Theme** pill in the title bar → **Wallpaper Studio…**).

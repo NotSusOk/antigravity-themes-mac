@@ -2,6 +2,15 @@
   "name": "antigravity-themes-mac",
   "version": "1.0.0",
   "description": "macOS-optimized themes and universal custom wallpaper engine (images, HEIC, live videos, macOS desktop sync, gradients, frosted glass) for Antigravity Desktop.",
+  "author": "NotSusOk",
+  "homepage": "https://github.com/NotSusOk/antigravity-themes-mac#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NotSusOk/antigravity-themes-mac.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NotSusOk/antigravity-themes-mac/issues"
+  },
   "type": "module",
   "bin": {
     "antigravity-themes-mac": "bin/cli.mjs",
