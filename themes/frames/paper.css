@@ -1,0 +1,298 @@
+/* ==========================================================================
+   AGY "E-Ink / Paper" — sidecar frames (the Swarm pane)
+
+   Loaded by frame-host.js inside the plugin:// frame, after paper-tokens.css.
+   The board as a page: ink on paper, crisp 1px rules, 4px corners, no
+   shadow, no color (status is told by fill and weight, and the bees print in
+   gray), posts set in the reading serif, and nothing moves, as on e-ink.
+   ========================================================================== */
+
+:root[data-agy-theme="paper"] {
+  color-scheme: dark;
+
+  /* The app's tokens. It sends the window's values (--background there is
+     the window, not this page), and the sidecar SDK writes them inline on
+     <html>: hence !important. This frame sits on the panel. */
+  --background: var(--p-panel) !important;
+  --foreground: var(--p-text) !important;
+  --primary: var(--p-primary) !important;
+  --primary-foreground: var(--p-primary-ink) !important;
+  --secondary: var(--p-high) !important;
+  --secondary-foreground: var(--p-text-2) !important;
+  --muted: var(--p-raised) !important;
+  --muted-foreground: var(--p-text-3) !important;
+  --placeholder: var(--p-text-3) !important;
+  --card: var(--p-raised) !important;
+  --card-border: var(--p-line-2) !important;
+  --border: var(--p-line) !important;
+  --accent: var(--p-primary) !important;
+  --error: var(--p-text-max) !important;
+  --font-family: var(--p-font-ui);
+  --editor-font-family: var(--p-font-mono) !important;
+
+  /* Swarm's own tokens */
+  --sw-bg: var(--p-panel);
+  --sw-card: var(--p-raised);
+  --sw-secondary: var(--p-high);
+  --sw-muted: var(--p-inset);
+  --sw-fg: var(--p-text);
+  --sw-fg-2: var(--p-text);
+  --sw-fg-muted: var(--p-text-2);
+  --sw-fg-faint: var(--p-text-3);
+  --sw-border: var(--p-line-2);
+  --sw-card-border: var(--p-line-2);
+  --sw-primary: var(--p-primary);
+  --sw-primary-fg: var(--p-primary-ink);
+  /* No color: working is solid ink, attention is the strongest ink */
+  --sw-error: var(--p-text-max);
+  --sw-success: var(--p-text);
+  --sw-warning: var(--p-text-max);
+  --sw-hover: var(--p-hover);
+  --sw-press: var(--p-select);
+  --sw-ring: var(--p-primary);
+  --sw-line: var(--p-line-2);
+  --sw-fill: var(--p-high);
+  --sw-field: var(--p-raised);
+  --sw-font: var(--p-font-ui);
+  --sw-mono: var(--p-font-mono);
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+}
+:root[data-agy-theme="paper"][data-agy-mode="light"] {
+  color-scheme: light;
+}
+
+:root[data-agy-theme="paper"] {
+  /* E-ink does not animate */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* The system face has none of the Google Sans Flex axes Swarm sets */
+  body,
+  h1, h2, h3, .swarm-title, .o2-h, .o2-goal > b, .o2-lb b, .o2-cb b, .o2-tht b {
+    font-variation-settings: normal;
+  }
+  /* Scrollbars: Swarm styles a slim thumb (::-webkit-scrollbar), but its
+     scrollbar-width: thin on every element switches Chromium to the native
+     bar, arrow buttons and all, and those rules never apply */
+  &,
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  body {
+    background: var(--sw-bg) !important;   /* the SDK's inline body background is the window's */
+  }
+  .swarm-title {
+    font-family: var(--p-font-read);
+    font-size: 16px;
+    color: var(--p-text-max);
+  }
+  /* Posts and status lines are prose: the reading serif */
+  .msg-body,
+  .pane .o2-mnow,
+  .pane .o2-goal > p,
+  .pane .o2-cb p,
+  .pane .o2-runsum {
+    font-family: var(--p-font-read);
+  }
+  .feed .msg-body {
+    font-size: 14px;
+    color: var(--p-text);
+  }
+
+  /* Live: a printed mark, ink when connected and hollow when not */
+  .live-dot::after {
+    content: none;
+  }
+  .live-dot {
+    background: var(--p-primary);
+  }
+  #live.stale .live-dot {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--p-text-2);
+  }
+
+  /* Tabs: the active one in full ink over a 2px rule */
+  .tab.active {
+    font-weight: 600;
+    color: var(--p-text-max);
+  }
+  .tab.active::after {
+    height: 2px;
+    border-radius: 0;
+    background: var(--p-primary);
+  }
+
+  /* Fields and floating things: paper with a crisp edge, never a shadow */
+  .search,
+  .pane .o2-msearch {
+    border-color: var(--p-line-2);
+    background: var(--p-raised);
+  }
+  .search:focus-within,
+  .pane .o2-msearch:focus-within {
+    border-color: var(--p-primary);
+    background: var(--p-raised);
+  }
+  .jump {
+    border-color: var(--p-line-3);
+    background: var(--p-raised);
+    box-shadow: none;
+  }
+  .jump:hover {
+    background: var(--p-high);
+  }
+  .toast {
+    border: 1px solid var(--p-primary);
+    background: var(--p-raised);
+    box-shadow: none;
+    color: var(--p-text-max);
+  }
+  .slider::-webkit-slider-thumb {
+    box-shadow: none;
+  }
+  .segmented button.on {
+    box-shadow: inset 0 0 0 1px var(--p-line-3);
+  }
+  /* The list: Chromium's customizable select (appearance: base-select)
+     draws the picker in the page, so it follows the theme (a ruled box, square, no shadow; the chosen row in reverse) */
+  .select select,
+  .select select::picker(select) {
+    appearance: base-select;
+  }
+  .select select::picker-icon {
+    display: none;   /* the wrapper draws the arrow */
+  }
+  .select select {
+    align-items: center;   /* a base-select is a flex box: its label would sit at the top */
+  }
+  .select select::picker(select) {
+    margin-block: 4px;
+    padding: 0;
+    border: 1px solid var(--p-text);
+    border-radius: 0;
+    background: var(--p-panel);
+    box-shadow: none;
+    color: var(--p-text);
+  }
+  .select select option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: 0;
+    background: transparent;
+    color: var(--p-text);
+    font-size: 13px;
+  }
+  .select select option:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    outline: none;
+  }
+  .select select option:checked {
+    background: var(--p-primary);
+    color: var(--p-primary-ink);
+    text-decoration: none;
+  }
+  .select select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    font-size: 12px;
+  }
+  .select select option:not(:checked)::checkmark {
+    display: none;
+  }
+
+  /* About you: a marked passage. A mention is underlined ink, not a chip */
+  .feed .msg.unread-by-me {
+    background: var(--p-select);
+  }
+  .mention {
+    padding: 0;
+    background: none;
+    color: var(--p-text-max);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .divider {
+    color: var(--p-text-max);
+  }
+  .divider::after {
+    background: var(--p-line-3);
+  }
+  .msg-channel {
+    background: var(--p-high);
+    color: var(--p-text);
+  }
+
+  /* The bees and their tiles print in gray */
+  .msg-av,
+  .pane .o2-mav,
+  .pane .o2-tile,
+  .pane .o2-wchip.bee .beewrap,
+  .pane .o2-onb-i {
+    filter: grayscale(1);
+  }
+  .msg-av.bee,
+  .pane .o2-mav.bee {
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px var(--p-line-2);
+  }
+
+  /* hive.css cards: index cards, 4px corners and a 1px edge */
+  .pane .o2 {
+    --o2-card: var(--p-raised);
+    --o2-border: var(--p-line-2);
+    --o2-info: var(--p-text);
+  }
+  .pane .o2-lead,
+  .pane .o2-card,
+  .pane .o2-goal,
+  .pane .o2-run,
+  .pane .o2-prog,
+  .pane .o2-th,
+  .pane .o2-reel,
+  .pane .o2-mrow.bees,
+  .pane .o2-tile,
+  .pane .o2-tile.lg {
+    border-radius: 4px;
+  }
+  .pane .o2-rundot {
+    box-shadow: none;
+  }
+  /* Attention without color: a heavier edge */
+  .pane .o2-br.blocked .o2-card,
+  .pane .o2-th.needs,
+  .pane .o2-th.blocked {
+    border-color: var(--p-primary);
+    background: var(--p-raised);
+  }
+  .pane .o2-ask {
+    background: var(--p-high);
+  }
+  .badge.paused,
+  .badge.stale,
+  .ov-sys,
+  .ov-sys.error {
+    background: var(--p-high);
+    color: var(--p-text-max);
+  }
+
+  /* Graph: line art */
+  .graph .node-box {
+    fill: var(--p-raised);
+    stroke: var(--p-line-3);
+  }
+  .graph .node:hover .node-box,
+  .graph .node.hot .node-box {
+    stroke: var(--p-primary);
+  }
+}

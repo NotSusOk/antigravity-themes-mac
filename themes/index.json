@@ -1,0 +1,37 @@
+{
+  "default": "wallpaper",
+  "base": ["macos-base.css"],
+  "themes": {
+    "antigravity": [],
+    "wallpaper": ["wallpaper-tokens.css", "wallpaper.css"],
+    "matte": ["matte-tokens.css", "matte.css"],
+    "paper": ["paper-tokens.css", "paper.css"],
+    "nordic": ["nordic-tokens.css", "nordic.css"],
+    "md3e": ["md3e-tokens.css", "md3e.css", "md3e-icons.css"]
+  },
+  "frames": {
+    "wallpaper": ["wallpaper-tokens.css", "frames/wallpaper.css"],
+    "matte": ["matte-tokens.css", "frames/matte.css"],
+    "paper": ["paper-tokens.css", "frames/paper.css"],
+    "nordic": ["nordic-tokens.css", "frames/nordic.css"],
+    "md3e": ["md3e-tokens.css", "frames/md3e.css"]
+  },
+  "fonts": {
+    "md3e": [
+      { "family": "Roboto", "file": "../vendor/md3e/roboto-variable.woff2", "weight": "100 900", "stretch": "75% 100%" }
+    ]
+  },
+  "ripple": ["md3e"],
+  "options": [
+    { "key": "wallpaper", "name": "Wallpaper Glass", "theme": "wallpaper", "swatch": "linear-gradient(135deg, #60a5fa, #a855f7, #f43f5e)" },
+    { "key": "antigravity", "name": "Antigravity (Default)", "theme": "antigravity", "swatch": "transparent" },
+    { "key": "matte", "name": "Matte", "theme": "matte", "swatch": "#ededee" },
+    { "key": "paper", "name": "E-Ink / Paper", "theme": "paper", "swatch": "#e5e5e5" },
+    { "key": "nordic", "name": "Nordic Frost", "theme": "nordic", "swatch": "#88c0d0" },
+    { "key": "md3e-teal", "name": "Teal", "theme": "md3e", "seed": "teal", "swatch": "#a5faf9" },
+    { "key": "md3e-ocean", "name": "Ocean", "theme": "md3e", "seed": "ocean", "swatch": "#9ecefe" },
+    { "key": "md3e-forest", "name": "Forest", "theme": "md3e", "seed": "forest", "swatch": "#c8f2ae" },
+    { "key": "md3e-amber", "name": "Amber", "theme": "md3e", "seed": "amber", "swatch": "#fecd79" },
+    { "key": "md3e-coral", "name": "Coral", "theme": "md3e", "seed": "coral", "swatch": "#ffa6a8" }
+  ]
+}

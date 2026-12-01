@@ -1,0 +1,98 @@
+/* AGY "Matte" — tokens. Shared by the window (matte.css) and by sidecar
+   frames (frames/matte.css), which load no other part of the theme. */
+
+/* 00 — Tokens -------------------------------------------------------------- */
+:root[data-agy-theme="matte"] {
+  /* Surfaces, back to front (neutral, no blue cast) */
+  --m-window: #0e0e10;   /* window frame, title bar, sidebar */
+  --m-panel:  #151517;   /* the conversation panel */
+  --m-raised: #1c1c1f;   /* composer, user message, cards, menus */
+  --m-high:   #26262a;   /* highlight inside raised things, tooltips */
+  --m-inset:  #111113;   /* code */
+
+  /* Hairlines and states (alpha white, reads the same on every surface) */
+  --m-line:   rgb(255 255 255 / 0.075);
+  --m-line-2: rgb(255 255 255 / 0.11);
+  --m-line-3: rgb(255 255 255 / 0.18);
+  --m-hover:  rgb(255 255 255 / 0.045);
+  --m-select: rgb(255 255 255 / 0.08);
+
+  /* Text — contrast on --m-panel */
+  --m-text-max: #f2f2f3;
+  --m-text:     #dcdcde;   /* 13.4:1 */
+  --m-text-2:   #a3a3a8;   /*  7.0:1 */
+  --m-text-3:   #86868c;   /*  4.9:1 */
+
+  /* The one bright thing */
+  --m-primary:     #ededee;
+  --m-primary-ink: #111113;
+  --m-strong:      #ffffff;   /* one step past --m-primary (button hover) */
+
+  /* Status, the Context card's segments, and the remaining literals */
+  --m-success: #6fbf8b;
+  --m-warning: #d9a35b;
+  --m-error:   #e06c6c;
+  --m-blue:    #7aa2f7;
+  --m-amber:   #e5a84b;
+  --m-teal:    #73daca;
+  --m-selection: rgb(255 255 255 / 0.16);
+  --m-lineno:    #5c5c60;
+  --m-scroll:    rgb(255 255 255 / 0.10);
+  --m-scroll-2:  rgb(255 255 255 / 0.18);
+  --m-scroll-3:  rgb(255 255 255 / 0.24);
+  --m-find:         rgb(217 163 91 / 0.24);
+  --m-find-current: rgb(217 163 91 / 0.55);
+  --m-find-border:  rgb(217 163 91 / 0.85);
+  --m-shadow:      rgb(0 0 0 / 0.7);
+  --m-shadow-menu: rgb(0 0 0 / 0.75);
+
+  --m-font-ui:      "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --m-font-display: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --m-font-mono:    "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+}
+
+/* Light mode: the app's own setting (System / Light / Dark, marked on
+   <body>), mirrored by theme-host.js as data-agy-mode. Same structure,
+   inverted: a light gray window holds a near-white panel, raised things are
+   white and carry the hairline, lines and states are alpha black, and the
+   one strong thing is the near-black send button. Every rule reads these
+   tokens, so nothing else changes. Contrast on --m-panel. */
+:root[data-agy-theme="matte"][data-agy-mode="light"] {
+  --m-window: #ebebed;
+  --m-panel:  #f8f8f9;
+  --m-raised: #ffffff;
+  --m-high:   #e7e7ea;
+  --m-inset:  #f1f1f3;
+
+  --m-line:   rgb(0 0 0 / 0.08);
+  --m-line-2: rgb(0 0 0 / 0.12);
+  --m-line-3: rgb(0 0 0 / 0.22);
+  --m-hover:  rgb(0 0 0 / 0.04);
+  --m-select: rgb(0 0 0 / 0.07);
+
+  --m-text-max: #0b0b0d;
+  --m-text:     #1d1d20;   /* 15.8:1 */
+  --m-text-2:   #4b4b51;   /*  8.2:1 */
+  --m-text-3:   #626268;   /*  5.7:1, 5.1:1 on the window */
+
+  --m-primary:     #18181b;
+  --m-primary-ink: #f6f6f7;
+  --m-strong:      #000000;
+
+  --m-success: #277045;
+  --m-warning: #94560a;
+  --m-error:   #b3373a;
+  --m-blue:    #3a63c4;
+  --m-amber:   #a86a12;
+  --m-teal:    #1f7f71;
+  --m-selection: rgb(0 0 0 / 0.12);
+  --m-lineno:    #8e8e94;
+  --m-scroll:    rgb(0 0 0 / 0.14);
+  --m-scroll-2:  rgb(0 0 0 / 0.24);
+  --m-scroll-3:  rgb(0 0 0 / 0.32);
+  --m-find:         rgb(168 106 18 / 0.18);
+  --m-find-current: rgb(168 106 18 / 0.40);
+  --m-find-border:  rgb(168 106 18 / 0.8);
+  --m-shadow:      rgb(0 0 0 / 0.16);
+  --m-shadow-menu: rgb(0 0 0 / 0.18);
+}

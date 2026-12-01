@@ -1,0 +1,760 @@
+/* ==========================================================================
+   AGY "Nordic Frost" — Official Nord Palette (Arctic Ice Studio)
+   An authentic Scandinavian color scheme: calm, matte, elegant.
+   Zero neon glows, zero AI-slop gradients, zero aggressive blurs.
+   Pure Arctic Ice Studio design language: Polar Night, Snow Storm, and Frost.
+   ========================================================================== */
+
+/* 00 — Tokens: nordic-tokens.css (loaded before this file) */
+
+
+/* 01 — App token bridge */
+:root[data-agy-theme="nordic"] {
+  --background: var(--nord0) !important;
+  --content: var(--nord1) !important;
+  --foreground: var(--nord4) !important;
+  --primary: var(--nord8) !important;
+  --primary-foreground: #2e3440 !important;
+  --secondary: var(--nord2) !important;
+  --secondary-foreground: var(--nord5) !important;
+  --muted: var(--nord2) !important;
+  --muted-foreground: var(--n-muted) !important;
+  --placeholder: var(--n-muted) !important;
+  --border: var(--nord3) !important;
+  --card: var(--nord2) !important;
+  --card-border: var(--nord3) !important;
+  --sidebar: var(--nord0) !important;
+  --sidebar-secondary: var(--nord2) !important;
+  --sidebar-muted: var(--nord2) !important;
+  --link: var(--nord8) !important;
+}
+
+/* 05 — Onyx layer override */
+:root[data-agy-theme="nordic"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) {
+  --glass: var(--nord2);
+  --glass-border: var(--nord3);
+  --glass-highlight: transparent;
+  --glass-shadow: none;
+  --shell: var(--nord0);
+  --onyx-frame: transparent;
+  --onyx-well: var(--nord0);
+  --onyx-key: var(--nord2);
+  --onyx-raised: var(--nord1);
+  --onyx-selected: var(--nord2);
+  --nux-focus-ring: var(--nord8);
+  --nux-chip-shadow: none;
+}
+
+/* 10 — Main Inset Panel */
+/* The app lays the panel out itself (.agy-sheet, with --card-gap,
+   --card-radius, --card-edge and --shell-canvas); the theme sets those
+   variables. A nord1 panel on the nord0 window, 10px corners, and the edge in
+   nord3: a border is part of Nord's language, so the app's hairline stays, at
+   a full pixel. A docked side panel shares that edge with the panel. */
+:root[data-agy-theme="nordic"] .agy-inset-shell {
+  --shell-canvas: var(--nord0);
+  --card-gap: 10px;
+  --card-radius: 10px;
+  --card-edge: var(--nord3);
+  --sash-line: var(--nord8);
+  --sash-glow: transparent;
+}
+:root[data-agy-theme="nordic"] .agy-sheet [data-main-content-body],
+:root[data-agy-theme="nordic"] .agy-inset-shell [data-side-panel-body],
+:root[data-agy-theme="nordic"] [data-testid="sidecar-iframe-slot"] {   /* a sidecar's frame is mounted over its pane, not in it */
+  --background: var(--nord1);
+  --color-background: var(--nord1);
+}
+:root[data-agy-theme="nordic"] .agy-sheet[data-sheet-inset] [data-main-content-body]::after,
+:root[data-agy-theme="nordic"] .agy-inset-shell [data-side-panel-body]::after {
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+}
+:root[data-agy-theme="nordic"] .agy-sheet {
+  background-image: none !important;
+}
+
+/* Inactive webview occlusion guard: prevent GPU compositor bleeding */
+div[style*="opacity: 0.005"] webview,
+div[style*="display: none"] webview,
+webview[style*="opacity: 0.005"] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
+/* 20 — Typography: Calm, Balanced Scandinavian Grotesque */
+:root[data-agy-theme="nordic"] {
+  font-family: var(--n-font);
+}
+
+:root[data-agy-theme="nordic"] .prose,
+:root[data-agy-theme="nordic"] .select-text {
+  font-family: var(--n-font);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--nord4);
+}
+
+/* chat prose only: the app's own headings (Settings, panels) keep their
+   sizes and take the dialog rules (60) */
+:root[data-agy-theme="nordic"] :is(.prose, [role="article"]) :is(h1, h2, h3, h4) {
+  font-family: var(--n-font);
+  font-weight: 600;
+  color: var(--nord6);
+  letter-spacing: -0.01em;
+}
+
+:root[data-agy-theme="nordic"] :is(.prose, [role="article"]) h1 {
+  font-size: 1.35rem;
+  border-bottom: 1px solid var(--nord3);
+  padding-bottom: 6px;
+  margin-top: 20px;
+}
+
+/* 30 — User Message Bubble: Clean Polar Card */
+:root[data-agy-theme="nordic"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-user-bubble-frame {
+  padding: 1px;
+  background: var(--nord3);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.2);
+}
+:root[data-agy-theme="nordic"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-user-bubble {
+  background: var(--nord2);
+  color: var(--nord6);
+  border-radius: 7px;
+  padding: 10px 14px;
+  font-family: var(--n-font);
+  font-size: 14px;
+  line-height: 1.55;
+  box-shadow: none;
+}
+
+/* 40 — Composer: Crisp Nordic Input Card */
+:root[data-agy-theme="nordic"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .surface-composer {
+  padding: 1px;
+  background: var(--nord3);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px -6px rgb(0 0 0 / 0.35);
+  transition: background-color 0.15s ease;
+}
+:root[data-agy-theme="nordic"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .surface-composer:focus-within {
+  background: var(--nord8);
+}
+:root[data-agy-theme="nordic"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .surface-composer > .surface-composer-card {
+  background: var(--nord2);
+  border-radius: 9px;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+:root[data-agy-theme="nordic"] textarea,
+:root[data-agy-theme="nordic"] [contenteditable] {
+  font-family: var(--n-font) !important;
+  font-size: 14px !important;
+  color: var(--nord5) !important;
+}
+
+/* 50 — Code Blocks: Authentic Nord Syntax Styling */
+:root[data-agy-theme="nordic"] pre,
+:root[data-agy-theme="nordic"] code,
+:root[data-agy-theme="nordic"] .agy-code {
+  font-family: var(--n-mono) !important;
+  font-size: 13px !important;
+}
+/* Fenced code in the chat is the app's own bordered block (.agy-code): a
+   second box around a pre inside it would draw two edges */
+:root[data-agy-theme="nordic"] pre:not(.agy-code pre) {
+  background: var(--nord0) !important;
+  border: 1px solid var(--nord3) !important;
+  border-radius: 6px !important;
+  padding: 12px !important;
+  box-shadow: none !important;
+}
+:root[data-agy-theme="nordic"] code:not(pre code) {
+  background: var(--nord2) !important;
+  color: var(--nord8) !important;
+  border: 1px solid var(--nord3) !important;
+  border-radius: 4px !important;
+  padding: 1px 5px !important;
+}
+
+/* 60 — Overlays & Menus */
+:root[data-agy-theme="nordic"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-overlay[role="menu"] {
+  background: var(--nord1);
+  border-radius: 8px;
+  border: 1px solid var(--nord3);
+  box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.5);
+  backdrop-filter: none;
+  padding: 4px;
+}
+:root[data-agy-theme="nordic"] [role="menuitem"],
+:root[data-agy-theme="nordic"] [role="menuitemradio"] {
+  border-radius: 6px;
+  font-family: var(--n-font);
+  font-size: 13px;
+  color: var(--nord4);
+}
+/* disabled items (an unavailable model) take no hover fill: it only dims them */
+:root[data-agy-theme="nordic"] [role="menuitem"]:not([data-disabled], [aria-disabled="true"]):hover,
+:root[data-agy-theme="nordic"] [role="menuitemradio"]:not([data-disabled], [aria-disabled="true"]):hover {
+  background: var(--nord2);
+  color: var(--nord6);
+}
+
+/* Scrollbar */
+:root[data-agy-theme="nordic"] ::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+:root[data-agy-theme="nordic"] ::-webkit-scrollbar-thumb {
+  background: var(--nord3);
+  border-radius: 4px;
+}
+:root[data-agy-theme="nordic"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--nord8);
+}
+
+/* 60 — Dialogs & Settings: frost tiles ------------------------------------- */
+/* Settings as Nord lays out a preferences window: a raised Polar Night
+   column for the index (Frost headings, a frost-tinted current page), then
+   each group as a solid tile on the base, its rows parted by grooves of the
+   base color. Controls are flat fills with no strokes; Frost marks what is
+   on or chosen. Selectors go through .agy-dialog to outrank the app's glass
+   rules (body[data-newux-theme]). */
+:root[data-agy-theme="nordic"] .agy-dialog {
+  border: 1px solid var(--nord1) !important;
+  border-radius: 12px !important;
+  background: var(--nord0);
+  box-shadow: 0 20px 50px -12px rgb(0 0 0 / 0.5) !important;
+  color: var(--nord4);
+  font-family: var(--n-font);
+}
+:root[data-agy-theme="nordic"] .settings-modal-backdrop {
+  background: color-mix(in srgb, #2e3440 55%, transparent);
+}
+:root[data-agy-theme="nordic"] .agy-dialog > button[aria-label="Close"] {
+  border-radius: 6px !important;
+  color: var(--n-muted);
+}
+:root[data-agy-theme="nordic"] .agy-dialog > button[aria-label="Close"]:hover {
+  background: var(--nord2);
+  color: var(--nord6);
+}
+:root[data-agy-theme="nordic"] .settings-modal-container .bg-background {
+  background: transparent;
+}
+
+/* index column: raised, Frost group headings */
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] {
+  background: var(--nord1);
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] > div:first-child {
+  gap: 2px;
+  padding: 18px 0 12px;
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] .px-4 {
+  padding: 0 20px;
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] h1 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--nord6);
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] .px-4.mt-2 {
+  margin-top: 14px;
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] h2 {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nord8);
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] .mx-2 {
+  margin: 0 10px;
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"] {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--nord4);
+  font-size: 13.5px;
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"] span {
+  color: inherit;
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"]:hover {
+  background: var(--nord2);
+  color: var(--nord6);
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"].bg-sidebar-secondary {
+  background: color-mix(in srgb, var(--nord8) 18%, var(--nord1));
+  color: var(--nord8);
+  font-weight: 600;
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] button.mx-4 {
+  margin: 2px 20px 0;
+  color: var(--nord9);
+  text-decoration: none;
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] button.mx-4:hover {
+  color: var(--nord8);
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] > .border-t {
+  border-color: var(--nord2);
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] > .border-t > button:hover {
+  background: var(--nord2);
+}
+:root[data-agy-theme="nordic"] [data-testid="settings-sidebar"] > .border-t > button > div:first-child {
+  background: var(--nord10);
+  color: var(--nord6);
+}
+
+/* page */
+:root[data-agy-theme="nordic"] .settings-modal-container .p-6.max-w-2xl {
+  gap: 22px;
+  padding: 32px 32px 40px;
+}
+:root[data-agy-theme="nordic"] .settings-modal-container h2.text-2xl {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--nord6);
+}
+:root[data-agy-theme="nordic"] .settings-modal-container h2.text-2xl + div {
+  color: var(--n-muted);
+}
+:root[data-agy-theme="nordic"] .settings-modal-container h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--nord8);
+}
+:root[data-agy-theme="nordic"] .settings-modal-container .leading-relaxed {
+  color: var(--n-muted);
+}
+
+/* tiles: a solid Polar Night block, rows parted by grooves of the base */
+:root[data-agy-theme="nordic"] .agy-dialog .agy-card {
+  --color-border: var(--nord0);
+  border: 0;
+  border-radius: 10px;
+  background: var(--nord1);
+}
+:root[data-agy-theme="nordic"] .agy-dialog .agy-card > :not(:last-child) {
+  border-color: var(--nord0) !important;
+  border-bottom-width: 2px;
+}
+:root[data-agy-theme="nordic"] .agy-dialog .agy-card .py-2.px-3 {
+  min-height: 56px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--nord5);
+}
+:root[data-agy-theme="nordic"] .agy-dialog .agy-card .text-sm {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--n-muted);
+}
+:root[data-agy-theme="nordic"] .agy-dialog .agy-card > button:hover {
+  background: var(--nord2);
+  color: var(--nord6);
+}
+:root[data-agy-theme="nordic"] .agy-dialog [data-testid="settings-row-badge"] {
+  padding: 2px 7px;
+  border: 0;
+  background: var(--nord3);
+  color: var(--nord6);
+  font-size: 10.5px;
+}
+:root[data-agy-theme="nordic"] .agy-dialog code {
+  border: 0;
+  border-radius: 4px;
+  background: var(--nord2);
+  color: var(--nord7);
+  font-family: var(--n-mono);
+}
+
+/* controls: flat Polar Night fills, no strokes, 6px corners */
+:root[data-agy-theme="nordic"] .agy-dialog :is(.agy-button-sm, .agy-button-md).bg-secondary,
+:root[data-agy-theme="nordic"] .agy-dialog .agy-select-trigger {
+  height: 32px;
+  padding: 0 12px;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: var(--nord2);
+  color: var(--nord6);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 100ms linear, box-shadow 100ms linear;
+}
+:root[data-agy-theme="nordic"] .agy-dialog :is(.agy-button-sm, .agy-button-md).bg-secondary:hover,
+:root[data-agy-theme="nordic"] .agy-dialog .agy-select-trigger:hover {
+  background: var(--nord3);
+  color: var(--nord6);
+}
+:root[data-agy-theme="nordic"] .agy-dialog .agy-select-trigger[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 1px var(--nord8);
+}
+:root[data-agy-theme="nordic"] .agy-dialog .agy-select-trigger svg {
+  color: var(--nord8);
+  opacity: 1;
+}
+:root[data-agy-theme="nordic"] .agy-dialog :is(a, button:not([role])).bg-primary {
+  padding: 6px 14px;
+  border-radius: 6px !important;
+  background: var(--nord8);
+  color: var(--n-on-frost);
+  font-weight: 600;
+}
+:root[data-agy-theme="nordic"] .agy-dialog :is(a, button:not([role])).bg-primary:hover {
+  background: var(--nord7);
+}
+:root[data-agy-theme="nordic"] .agy-dialog [data-testid="delete-project-button"] {
+  border-radius: 6px !important;
+  background: var(--nord11);
+  color: #eceff4;
+}
+:root[data-agy-theme="nordic"] .agy-dialog :is(.agy-button-sm.text-link, button.self-start.rounded-md) {
+  color: var(--nord8);
+}
+:root[data-agy-theme="nordic"] .agy-dialog :is(.agy-button-sm.text-link, button.self-start.rounded-md):hover {
+  background: color-mix(in srgb, var(--nord8) 12%, transparent);
+  color: var(--nord8);
+  text-decoration: none;
+}
+:root[data-agy-theme="nordic"] .agy-dialog :is(.agy-button-icon-sm, .agy-button-icon):not(.bg-secondary) {
+  border-radius: 6px !important;
+  color: var(--n-muted);
+}
+:root[data-agy-theme="nordic"] .agy-dialog :is(.agy-button-icon-sm, .agy-button-icon):not(.bg-secondary):hover {
+  background: var(--nord2);
+  color: var(--nord6);
+}
+/* keys: a filled cap with a groove at the bottom */
+:root[data-agy-theme="nordic"] .agy-dialog .agy-button-xs.border {
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px !important;
+  background: var(--nord2);
+  box-shadow: inset 0 -2px 0 var(--nord3);
+  color: var(--nord6);
+  font-family: var(--n-mono);
+  font-size: 12px;
+}
+:root[data-agy-theme="nordic"] .agy-dialog .agy-button-xs.border:hover {
+  box-shadow: inset 0 -2px 0 var(--nord8);
+}
+
+/* segmented control: a Polar Night track, the chosen segment in Frost */
+:root[data-agy-theme="nordic"] .agy-dialog [data-slot="toggle-group"] {
+  height: 32px;
+  padding: 3px;
+  gap: 2px;
+  border: 0 !important;
+  border-radius: 8px;
+  background: var(--nord2) !important;
+  box-shadow: none !important;
+}
+:root[data-agy-theme="nordic"] .agy-dialog [data-slot="toggle-group"] > button {
+  padding: 0 12px;
+  border-radius: 6px;
+  color: var(--nord4) !important;
+  font-size: 13px;
+  box-shadow: none !important;
+}
+:root[data-agy-theme="nordic"] .agy-dialog [data-slot="toggle-group"] > button:hover {
+  background: var(--nord3) !important;
+}
+:root[data-agy-theme="nordic"] .agy-dialog [data-slot="toggle-group"] > button[data-pressed] {
+  background: var(--nord8) !important;
+  color: var(--n-on-frost) !important;
+  font-weight: 600;
+}
+
+/* switch: 40 x 22, Polar Night off, Frost on, a Snow Storm knob */
+:root[data-agy-theme="nordic"] [role="switch"].rounded-full {
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: var(--nord3) !important;
+}
+:root[data-agy-theme="nordic"] [role="switch"].rounded-full:is([aria-checked="true"], [data-checked]) {
+  background: var(--nord8) !important;
+}
+:root[data-agy-theme="nordic"] [role="switch"].rounded-full > span {
+  width: 16px;
+  height: 16px;
+  background: #eceff4;
+  box-shadow: 0 1px 2px rgb(46 52 64 / 0.4) !important;
+  transform: translateX(3px) !important;
+  transition: transform 150ms ease-out;
+}
+:root[data-agy-theme="nordic"] [role="switch"].rounded-full:is([aria-checked="true"], [data-checked]) > span {
+  transform: translateX(21px) !important;
+}
+
+/* slider */
+:root[data-agy-theme="nordic"] .agy-dialog input[type="range"] {
+  --primary: var(--nord8);
+  --secondary: var(--nord3);
+  height: 4px;
+}
+:root[data-agy-theme="nordic"] .agy-dialog input[type="range"]::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--nord8);
+  background: #eceff4;
+}
+
+/* option cards: tiles; the chosen one Frost-edged and tinted */
+:root[data-agy-theme="nordic"] .agy-dialog [role="radio"].rounded-xl {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--nord1);
+  box-shadow: none;
+  color: var(--nord5);
+}
+:root[data-agy-theme="nordic"] .agy-dialog [role="radio"].rounded-xl:hover {
+  background: var(--nord2);
+}
+:root[data-agy-theme="nordic"] .agy-dialog [role="radio"].rounded-xl:is([data-checked], [aria-checked="true"]) {
+  border-color: var(--nord8);
+  background: color-mix(in srgb, var(--nord8) 10%, var(--nord1));
+  color: var(--nord6);
+}
+:root[data-agy-theme="nordic"] .agy-dialog [role="radio"].rounded-xl:is([data-checked], [aria-checked="true"]) svg {
+  color: var(--nord8);
+}
+
+/* text fields: filled, a Frost edge on focus (through the variables the
+   app's layered !important utilities read) */
+:root[data-agy-theme="nordic"] .agy-dialog :is(input.agy-field, input.bg-muted, .h-8.rounded-lg.bg-muted.border) {
+  --color-muted: var(--nord2);
+  --color-border: var(--nord2);
+  border-color: var(--color-border);
+  border-radius: 6px !important;
+  background: var(--nord2);
+  color: var(--nord6);
+  font-size: 13px !important;
+}
+:root[data-agy-theme="nordic"] .agy-dialog :is(input.agy-field:focus, input.bg-muted:focus, .h-8.rounded-lg.bg-muted.border:focus-within) {
+  --color-border: var(--nord8);
+  outline: none;
+}
+
+/* usage rings and token bars: Frost on Polar Night; Aurora when low */
+:root[data-agy-theme="nordic"] circle:has(+ [data-testid="quota-progress-circle"]) {
+  stroke: var(--nord3);
+  stroke-opacity: 1;
+}
+:root[data-agy-theme="nordic"] .rounded-full:has(> svg [data-testid="quota-progress-circle"]) {
+  background: transparent;
+}
+:root[data-agy-theme="nordic"] [data-testid="quota-progress-circle"] {
+  stroke: var(--nord8);
+}
+:root[data-agy-theme="nordic"] [data-testid="quota-progress-circle"]:is(.stroke-yellow-500, .stroke-amber-500, .stroke-orange-500) {
+  stroke: var(--nord13);
+}
+:root[data-agy-theme="nordic"] [data-testid="quota-progress-circle"]:is(.stroke-red-500, .stroke-destructive) {
+  stroke: var(--nord11);
+}
+:root[data-agy-theme="nordic"] .agy-dialog {
+  --chart-blue: var(--nord8);
+  --chart-green: var(--nord14);
+  --chart-purple: var(--nord15);
+  --chart-yellow: var(--nord13);
+  --chart-orange: var(--nord12);
+  --chart-red: var(--nord11);
+}
+:root[data-agy-theme="nordic"] .agy-dialog .h-2.rounded-full.bg-muted {
+  height: 6px;
+  background: var(--nord2);
+}
+:root[data-agy-theme="nordic"] [data-testid="workspace-customizations-view"] .border.border-border.rounded-xl {
+  --color-border: var(--nord0);
+  border: 0;
+  border-radius: 10px;
+  background: var(--nord1);
+}
+:root[data-agy-theme="nordic"] .agy-dialog span.rounded:is(.bg-blue-500\/10, .bg-purple-500\/10, .bg-green-500\/10, .bg-orange-500\/10) {
+  border-radius: 4px;
+  background: var(--nord2);
+  color: var(--nord8);
+}
+:root[data-agy-theme="nordic"] .agy-dialog span.rounded:is(.bg-purple-500\/10, .bg-green-500\/10, .bg-orange-500\/10) {
+  color: var(--nord15);
+}
+
+/* "Restart to Update": a Frost-tinted tag that fills with Frost on hover;
+   the app's pulses are stilled */
+:root[data-agy-theme="nordic"] [data-testid="app-update-button"] {
+  animation: none !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="app-update-button"]:not(.w-6) {
+  width: auto;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--nord8) 18%, var(--nord0));
+  color: var(--nord8);
+  font-size: 12px;
+  font-weight: 600;
+}
+:root[data-agy-theme="nordic"] [data-testid="app-update-button"]:not(.w-6):hover {
+  background: var(--nord8);
+  color: var(--n-on-frost);
+}
+:root[data-agy-theme="nordic"] [data-testid="app-update-button"].w-6 {
+  color: var(--nord8);
+}
+
+/* Chips in a sent message (quotes, files, terminals): they take the bubble's
+   own ink, not the app's text colors, which are meant for the panel; a 12%
+   tint of that ink marks them, the icon and supporting parts at 80% */
+:root[data-agy-theme="nordic"] .agy-user-bubble .inline-pill {
+  color: inherit;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 5px;
+}
+:root[data-agy-theme="nordic"] .agy-user-bubble .inline-pill :is(.text-foreground, .text-secondary-foreground) {
+  color: inherit;
+}
+:root[data-agy-theme="nordic"] .agy-user-bubble .inline-pill .text-muted-foreground {
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+/* 80 — Voice Mode & Gemini Live Harmonization */
+:root[data-agy-theme="nordic"] [data-testid="voice-live-pill"] {
+  background: var(--nord2) !important;
+  color: var(--nord8) !important;
+  border: 1px solid var(--nord3) !important;
+  border-radius: 9999px !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-live-pill"]:hover {
+  background: var(--nord1) !important;
+  color: var(--nord6) !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-start-button"] {
+  color: inherit !important;
+}
+
+/* Voice Picker Dialog */
+:root[data-agy-theme="nordic"] [data-testid="voice-picker"] {
+  background: var(--nord1) !important;
+  border: 1px solid var(--nord3) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.5) !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-picker"] [data-testid="voice-picker-close"] {
+  color: var(--nord4) !important;
+  border-radius: 6px !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-picker"] [data-testid="voice-picker-close"]:hover {
+  background: var(--nord2) !important;
+  color: var(--nord6) !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-picker"] [data-testid="voice-picker-name"] {
+  color: var(--nord6) !important;
+  font-family: var(--n-font) !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-picker"] .voice-picker-dot > span {
+  background: var(--nord3) !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-picker"] .voice-picker-dot[aria-current="true"] > span {
+  background: var(--nord8) !important;
+  box-shadow: none !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-picker"] button[data-testid="voice-picker-use"] {
+  background: var(--nord8) !important;
+  color: var(--nord0) !important;
+  border-radius: 8px !important;
+  font-family: var(--n-font) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-picker"] button[data-testid="voice-picker-use"]:hover {
+  background: var(--nord9) !important;
+}
+
+/* Active Voice Docked Panel */
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] {
+  background: var(--nord1) !important;
+  background-image: none !important;
+  border: 1px solid var(--nord3) !important;
+  border-bottom: none !important;
+  border-radius: 12px 12px 0 0 !important;
+  box-shadow: 0 -8px 24px -8px rgb(0 0 0 / 0.4) !important;
+  backdrop-filter: none !important;   /* opaque: a blur behind it was pure cost */
+}
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-end-button"],
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-call-end"] {
+  background: var(--nord11) !important;
+  color: var(--nord6) !important;
+  border-radius: 8px !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-mute-button"],
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-call-agent-mute"],
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-call-speed"],
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-call-collapse"] {
+  border-radius: 6px !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-mute-button"]:hover,
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-call-agent-mute"]:hover,
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-call-speed"]:hover,
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-call-collapse"]:hover {
+  background: var(--nord2) !important;
+  color: var(--nord6) !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-speed-fill"] {
+  background: var(--nord8) !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="voice-speed-track"] {
+  background: var(--nord3) !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="live-lead"],
+:root[data-agy-theme="nordic"] [data-testid="live-docked"] [data-testid="live-body"] {
+  color: var(--nord5) !important;
+  font-family: var(--n-font) !important;
+}
+
+/* Background Glow Canvas & Ring */
+:root[data-agy-theme="nordic"] [data-testid="voice-speaking-glow"] canvas {
+  filter: hue-rotate(185deg) opacity(0.35) !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-speaking-glow"] .voice-glow-ring {
+  box-shadow: 0 0 0 1px rgba(136, 192, 208, 0.25) !important;
+}
+
+/* In-Chat Separator Marker */
+:root[data-agy-theme="nordic"] [data-testid="voice-chat-marker"] {
+  color: var(--nord8) !important;
+  font-family: var(--n-font) !important;
+}
+:root[data-agy-theme="nordic"] div:has(> span [data-testid="voice-chat-marker"]) .bg-secondary,
+:root[data-agy-theme="nordic"] div:has(> [data-testid="voice-chat-marker"]) .bg-secondary,
+:root[data-agy-theme="nordic"] [data-testid="voice-chat-marker"] ~ div.bg-secondary {
+  background-color: var(--nord3) !important;
+}
+
+/* In-Chat Voice Transcript Card */
+:root[data-agy-theme="nordic"] [data-testid="voice-transcript-card"] {
+  background: var(--nord1) !important;
+  border: 1px solid var(--nord3) !important;
+  border-radius: 8px !important;
+}
+:root[data-agy-theme="nordic"] [data-testid="voice-transcript-card"]:hover {
+  background: var(--nord2) !important;
+  border-color: var(--nord8) !important;
+}
+
+
+/* 90 — Swarm and other sidecar panes: themes/frames/nordic.css. They are
+   cross-origin frames; frame-host.js loads that stylesheet inside them. */

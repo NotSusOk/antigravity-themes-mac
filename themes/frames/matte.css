@@ -1,0 +1,211 @@
+/* ==========================================================================
+   AGY "Matte" — sidecar frames (the Swarm pane)
+
+   Loaded by frame-host.js inside the plugin:// frame, after matte-tokens.css.
+   Swarm's own design is already Matte's: monochrome, quiet, no outlines on
+   the rows. So this is mostly the token map; the few rules below bring it in
+   line with the window: raised things carry the 1px hairline, radii follow
+   the panel's, and nothing loops.
+   ========================================================================== */
+
+:root[data-agy-theme="matte"] {
+  color-scheme: dark;
+
+  /* The app's tokens. It sends the window's values (--background there is
+     the window, not this panel), and the sidecar SDK writes them inline on
+     <html>: hence !important. This frame sits in the panel. */
+  --background: var(--m-panel) !important;
+  --foreground: var(--m-text) !important;
+  --primary: var(--m-primary) !important;
+  --primary-foreground: var(--m-primary-ink) !important;
+  --secondary: var(--m-high) !important;
+  --secondary-foreground: var(--m-text-2) !important;
+  --muted: var(--m-raised) !important;
+  --muted-foreground: var(--m-text-3) !important;
+  --placeholder: var(--m-text-3) !important;
+  --card: var(--m-raised) !important;
+  --card-border: var(--m-line-2) !important;
+  --border: var(--m-line) !important;
+  --accent: var(--m-primary) !important;
+  --error: var(--m-error) !important;
+
+  /* Swarm's own tokens */
+  --sw-bg: var(--m-panel);
+  --sw-card: var(--m-raised);
+  --sw-secondary: var(--m-high);
+  --sw-muted: var(--m-inset);
+  --sw-fg: var(--m-text);
+  --sw-fg-2: var(--m-text-2);
+  --sw-fg-muted: var(--m-text-3);
+  --sw-fg-faint: var(--m-text-3);
+  --sw-border: var(--m-line-2);
+  --sw-card-border: var(--m-line);
+  --sw-primary: var(--m-primary);
+  --sw-primary-fg: var(--m-primary-ink);
+  --sw-error: var(--m-error);
+  --sw-success: var(--m-success);
+  --sw-warning: var(--m-warning);
+  --sw-hover: var(--m-hover);
+  --sw-press: var(--m-select);
+  --sw-ring: var(--m-line-3);
+  --sw-line: var(--m-line);
+  --sw-fill: var(--m-select);
+  --sw-field: var(--m-raised);
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 10px;
+}
+:root[data-agy-theme="matte"][data-agy-mode="light"] {
+  color-scheme: light;
+}
+
+:root[data-agy-theme="matte"] {
+  /* Type stays Swarm's own (Google Sans Flex, the app's face): Matte leaves
+     the window's UI font alone too */
+  /* Scrollbars: Swarm styles a slim thumb (::-webkit-scrollbar), but its
+     scrollbar-width: thin on every element switches Chromium to the native
+     bar, arrow buttons and all, and those rules never apply */
+  &,
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  body {
+    background: var(--sw-bg) !important;   /* the SDK's inline body background is the window's */
+  }
+  .swarm-title {
+    color: var(--m-text-max);
+  }
+
+  /* Nothing loops: a status dot is a dot, the skeleton a still placeholder */
+  .live-dot::after {
+    content: none;
+  }
+  .skel {
+    animation: none;
+    background: var(--m-select);
+  }
+
+  /* Raised things carry the hairline: the fields and the floating button */
+  .search,
+  .pane .o2-msearch {
+    border-color: var(--m-line);
+    background: var(--m-raised);
+  }
+  .search:focus-within,
+  .pane .o2-msearch:focus-within {
+    border-color: var(--m-line-3);
+    background: var(--m-raised);
+  }
+  .jump {
+    border-color: var(--m-line-2);
+    background: var(--m-raised);
+    box-shadow: 0 6px 18px -8px var(--m-shadow);
+  }
+  .jump:hover {
+    background: var(--m-high);
+  }
+  .toast {
+    border: 1px solid var(--m-line-2);
+    background: var(--m-high);
+    box-shadow: 0 10px 28px -12px var(--m-shadow-menu);
+    color: var(--m-text);
+  }
+  /* The list: Chromium's customizable select (appearance: base-select)
+     draws the picker in the page, so it follows the theme (a raised panel with a hairline, rows 30px) */
+  .select select,
+  .select select::picker(select) {
+    appearance: base-select;
+  }
+  .select select::picker-icon {
+    display: none;   /* the wrapper draws the arrow */
+  }
+  .select select {
+    align-items: center;   /* a base-select is a flex box: its label would sit at the top */
+  }
+  .select select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid var(--m-line-2);
+    border-radius: 10px;
+    background: var(--m-raised);
+    box-shadow: 0 16px 40px -12px var(--m-shadow-menu);
+    color: var(--m-text);
+  }
+  .select select option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--m-text);
+    font-size: 13px;
+  }
+  .select select option:is(:hover, :focus-visible) {
+    background: var(--m-hover);
+    outline: none;
+  }
+  .select select option:checked {
+    background: var(--m-select);
+    color: var(--m-text-max);
+  }
+  .select select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    font-size: 12px;
+  }
+  .select select option:not(:checked)::checkmark {
+    display: none;
+  }
+
+  /* The one bright thing stays the window's send button: the unread tint
+     and the "new" divider are neutral here */
+  .feed .msg.unread-by-me {
+    background: var(--m-select);
+  }
+  .divider {
+    color: var(--m-text-2);
+  }
+  .divider::after {
+    background: var(--m-line-2);
+  }
+  .msg-channel {
+    background: var(--m-select);
+  }
+  .msg-channel:hover {
+    background: var(--m-high);
+  }
+
+  /* hive.css cards: raised, hairline, the window's 12px */
+  .pane .o2 {
+    --o2-card: var(--m-raised);
+    --o2-border: var(--m-line);
+    --o2-info: var(--m-blue);
+  }
+  .pane .o2-lead,
+  .pane .o2-card,
+  .pane .o2-goal,
+  .pane .o2-run,
+  .pane .o2-prog,
+  .pane .o2-th,
+  .pane .o2-reel {
+    border-radius: 12px;
+  }
+  .pane .o2-rundot {
+    box-shadow: none;
+  }
+  .pane .o2-mrow.bees {
+    border-radius: 10px;
+  }
+
+  /* Graph: nodes are raised chips on the panel */
+  .graph .node-box {
+    fill: var(--m-raised);
+    stroke: var(--m-line-2);
+  }
+  .graph .node:hover .node-box {
+    stroke: var(--m-line-3);
+  }
+}

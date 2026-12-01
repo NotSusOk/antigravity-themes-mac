@@ -1,0 +1,41 @@
+antigravity-themes-mac
+Derived from antigravity-themes (https://github.com/materialwebunofficial/antigravity-themes)
+Copyright 2026 The antigravity-themes contributors
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+An unofficial project. It is not affiliated with, endorsed by or sponsored by
+Google LLC. "Antigravity" is a trademark of Google LLC.
+
+Modifications in antigravity-themes-mac:
+- macOS-first architecture (Apple Silicon / Retina / ProMotion optimization,
+  signature-safe LaunchAgent & Antigravity Plugin Sidecar modes, proper
+  launchctl lifecycle, macOS title bar / traffic-light awareness, SF Pro / SF Mono
+  typography, macOS keyboard shortcuts, fixed macOS Contents/Resources detection).
+- Universal Custom Wallpaper Engine & in-app Wallpaper Studio (any image, HEIC/TIFF
+  auto-conversion via macOS sips, looping video wallpapers with HTTP Range streaming,
+  1-click macOS Desktop Wallpaper sync, URL import, custom gradients/colors,
+  drag-and-drop & clipboard paste, auto-accent extraction, GPU-composited backdrop
+  layer, Battery Saver mode, and Backdrop Mode across all themes).
+
+This product includes third-party work:
+
+1. antigravity-themes (@materialwebunofficial/antigravity-themes)
+   https://github.com/materialwebunofficial/antigravity-themes
+   Licensed under the Apache License, Version 2.0.
+
+2. md3e-web (@materialwebunofficial/md3e-web) 1.0.4 and 1.0.14
+   https://materialwebunofficial.github.io
+   Licensed under the Apache License, Version 2.0.
+   See vendor/md3e/SOURCE.txt, vendor/md3e/LICENSE, and vendor/md3e/NOTICE.
+
+3. Roboto (variable font), vendor/md3e/roboto-variable.woff2
+   Copyright The Roboto Project Authors.
+   Licensed under the SIL Open Font License, Version 1.1 (vendor/md3e/Roboto-OFL.txt).
+
+4. Material Symbols (glyph outlines in themes/md3e-icons.css and src/)
+   Copyright Google LLC.
+   Licensed under the Apache License, Version 2.0.
+
+5. Material Color Utilities (the color schemes in themes/md3e-tokens.css)
+   Copyright Google LLC.
+   Licensed under the Apache License, Version 2.0.

@@ -1,0 +1,387 @@
+/* ==========================================================================
+   AGY "Wallpaper Glass" — Full macOS Frosted Glass Theme
+   Renders cleanly over ANY background managed by src/wallpaper-engine.js.
+   Zero `background-attachment: fixed`, GPU-budgeted backdrop filters,
+   full Dark Glass & Light Frost support, and Apple Silicon Battery Saver.
+   ========================================================================== */
+
+/* 01 — App & Tailwind v4 token bridge -------------------------------------- */
+:root[data-agy-theme="wallpaper"] {
+  --background: transparent !important;
+  --color-background: transparent !important;
+  --content: transparent !important;
+  --color-content: transparent !important;
+  --foreground: var(--w-text) !important;
+  --color-foreground: var(--w-text) !important;
+  --primary: var(--w-accent) !important;
+  --primary-foreground: var(--w-accent-ink) !important;
+  --secondary: var(--w-raised) !important;
+  --secondary-foreground: var(--w-text-2) !important;
+  --muted: var(--w-card) !important;
+  --muted-foreground: var(--w-text-3) !important;
+  --placeholder: var(--w-text-3) !important;
+  --border: var(--w-line) !important;
+  --card: var(--w-card) !important;
+  --card-border: var(--w-line) !important;
+  --sidebar: var(--w-sidebar) !important;
+  --color-sidebar: var(--w-sidebar) !important;
+  --sidebar-secondary: var(--w-select) !important;
+  --sidebar-muted: var(--w-hover) !important;
+  --link: var(--w-link) !important;
+  --code-foreground: var(--w-text) !important;
+  --success: var(--w-success) !important;
+  --warning: var(--w-warning) !important;
+  --error: var(--w-error) !important;
+  --font-sans: var(--w-font-ui);
+  --font-mono: var(--w-font-mono);
+  --ring: color-mix(in srgb, var(--w-accent) 65%, transparent);
+  --rt-color-dark: var(--w-menu);
+  --rt-color-white: var(--w-text);
+  --rt-opacity: 1;
+}
+
+/* 02 — Code syntax & VS Code tokens ---------------------------------------- */
+:root[data-agy-theme="wallpaper"] {
+  --vscode-foreground: var(--w-text) !important;
+  --vscode-focusBorder: var(--w-accent) !important;
+  --vscode-textLink-foreground: var(--w-link) !important;
+  --vscode-textCodeBlock-background: var(--w-inset) !important;
+  --vscode-sideBar-background: var(--w-sidebar) !important;
+  --vscode-editor-background: var(--w-inset) !important;
+  --vscode-editor-foreground: var(--w-text) !important;
+  --vscode-editor-lineHighlightBackground: var(--w-hover) !important;
+  --vscode-editor-selectionBackground: var(--w-selection) !important;
+  --vscode-editorCursor-foreground: var(--w-text-max) !important;
+  --vscode-editorLineNumber-foreground: var(--w-lineno) !important;
+  --vscode-editorLineNumber-activeForeground: var(--w-text-2) !important;
+  --vscode-editorWidget-background: var(--w-menu) !important;
+  --vscode-editorWidget-border: var(--w-line-2) !important;
+  --vscode-input-background: var(--w-inset) !important;
+  --vscode-input-border: var(--w-line-2) !important;
+  --vscode-dropdown-background: var(--w-menu) !important;
+  --vscode-dropdown-border: var(--w-line-2) !important;
+  --vscode-button-background: var(--w-accent) !important;
+  --vscode-button-foreground: var(--w-accent-ink) !important;
+  --vscode-list-hoverBackground: var(--w-hover) !important;
+  --vscode-list-activeSelectionBackground: var(--w-select) !important;
+  --vscode-scrollbarSlider-background: var(--w-scroll) !important;
+  --vscode-scrollbarSlider-hoverBackground: var(--w-scroll-2) !important;
+}
+
+:root[data-agy-theme="wallpaper"]:not([data-agy-surface-tint="light"]) .theme-dark,
+:root[data-agy-theme="wallpaper"]:not([data-agy-surface-tint="light"]) {
+  --syntax-default-fg: #e2e8f0 !important;
+  --syntax-comment: #7c8aa0 !important;
+  --syntax-keyword: #c084fc !important;
+  --syntax-string: #86efac !important;
+  --syntax-function: #93c5fd !important;
+  --syntax-number: #fdba74 !important;
+  --syntax-property: #fda4af !important;
+  --syntax-tag: #fda4af !important;
+}
+:root[data-agy-theme="wallpaper"][data-agy-surface-tint="light"] {
+  --syntax-default-fg: #1e293b !important;
+  --syntax-comment: #64748b !important;
+  --syntax-keyword: #7c3aed !important;
+  --syntax-string: #15803d !important;
+  --syntax-function: #1d4ed8 !important;
+  --syntax-number: #c2410c !important;
+  --syntax-property: #be123c !important;
+  --syntax-tag: #be123c !important;
+}
+
+/* 05 — Override Antigravity's high-specificity NewUX / Onyx layer ---------- */
+:root[data-agy-theme="wallpaper"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) {
+  --background: transparent !important;
+  --color-background: transparent !important;
+  --content: transparent !important;
+  --color-content: transparent !important;
+  --shell: transparent !important;
+  --shell-canvas: transparent !important;
+  --glass: var(--w-card) !important;
+  --glass-border: var(--w-line) !important;
+  --glass-highlight: rgb(255 255 255 / 0.12) !important;
+  --glass-shadow: 0 14px 36px -12px var(--w-shadow) !important;
+  --onyx-frame: transparent !important;
+  --onyx-well: var(--w-inset) !important;
+  --onyx-key: var(--w-raised) !important;
+  --onyx-raised: var(--w-card) !important;
+  --onyx-selected: var(--w-select) !important;
+  --nux-focus-ring: color-mix(in srgb, var(--w-accent) 70%, transparent) !important;
+  --nux-chip-shadow: none !important;
+}
+
+/* 10 — Transparent Shell & Floating macOS Panes ---------------------------- */
+:root[data-agy-theme="wallpaper"] .agy-inset-shell {
+  --shell-canvas: transparent !important;
+  --card-gap: 8px;
+  --card-radius: 14px;
+  --card-edge: var(--w-line);
+  --sash-line: var(--w-line);
+  --sash-glow: transparent;
+  background: transparent !important;
+}
+:root[data-agy-theme="wallpaper"] .agy-sheet,
+:root[data-agy-theme="wallpaper"] .agy-sheet [data-main-content-body],
+:root[data-agy-theme="wallpaper"] [data-testid="sidecar-iframe-slot"] {
+  --background: transparent !important;
+  --color-background: transparent !important;
+  --content: transparent !important;
+  --color-content: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+:root[data-agy-theme="wallpaper"] .agy-inset-shell [data-side-panel-body] {
+  --background: transparent !important;
+  --color-background: transparent !important;
+  background-color: var(--w-panel-tint) !important;
+  background-image: none !important;
+  border-radius: var(--card-radius, 14px);
+}
+:root[data-agy-theme="wallpaper"] .agy-sheet .bg-background,
+:root[data-agy-theme="wallpaper"] .agy-sheet .bg-content {
+  background-color: transparent !important;
+}
+:root[data-agy-theme="wallpaper"] [data-active-tab-id] {
+  border-bottom-color: var(--w-line);
+}
+
+/* 20 — Sidebar: Apple macOS Vibrancy --------------------------------------- */
+:root[data-agy-theme="wallpaper"] [data-testid="sidebar"],
+:root[data-agy-theme="wallpaper"] .bg-sidebar {
+  background-color: var(--w-sidebar) !important;
+  border-right: 1px solid var(--w-line);
+  box-shadow: var(--w-specular);
+  backdrop-filter: blur(var(--w-glass-blur)) saturate(1.45);
+  -webkit-backdrop-filter: blur(var(--w-glass-blur)) saturate(1.45);
+}
+:root[data-agy-theme="wallpaper"][data-agy-battery-saver] [data-testid="sidebar"],
+:root[data-agy-theme="wallpaper"][data-agy-battery-saver] .bg-sidebar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-agy-theme="wallpaper"] [data-testid="conversation-row-sidebar"] .pl-6.justify-end {
+  right: 0;
+  border-radius: 0 8px 8px 0;
+}
+:root[data-agy-theme="wallpaper"] [data-testid="conversation-row-sidebar"][data-selected="true"] {
+  background: var(--w-select) !important;
+}
+:root[data-agy-theme="wallpaper"] [data-testid="conversation-row-sidebar"][data-selected="true"] span {
+  color: var(--w-text-max);
+}
+
+/* 30 — Conversation & Chat Cards ------------------------------------------- */
+:root[data-agy-theme="wallpaper"] [data-main-content-body] h1,
+:root[data-agy-theme="wallpaper"] [data-main-content-body] h2 {
+  font-family: var(--w-font-display);
+  letter-spacing: -0.015em;
+  color: var(--w-text-max);
+  text-shadow: 0 2px 14px var(--w-shadow);
+}
+:root[data-agy-theme="wallpaper"][data-agy-surface-tint="light"] [data-main-content-body] h1,
+:root[data-agy-theme="wallpaper"][data-agy-surface-tint="light"] [data-main-content-body] h2 {
+  text-shadow: 0 1px 10px rgb(255 255 255 / 0.75);
+}
+
+/* By default, chat articles use crisp translucent surfaces without per-message
+   backdrop-filter (keeps 120fps ProMotion smooth even in 200-turn threads).
+   Enabling "Full Frosted Chat Cards" turns on --w-card-blur. */
+:root[data-agy-theme="wallpaper"] [role="article"] {
+  background: var(--w-card);
+  border: 1px solid var(--w-line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: var(--w-specular), 0 8px 24px -14px var(--w-shadow);
+}
+:root[data-agy-theme="wallpaper"][data-agy-full-glass] [role="article"] {
+  backdrop-filter: blur(var(--w-card-blur)) saturate(1.25);
+  -webkit-backdrop-filter: blur(var(--w-card-blur)) saturate(1.25);
+}
+:root[data-agy-theme="wallpaper"] [role="article"] a {
+  color: var(--w-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--w-link) 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* User message bubble with subtle dynamic wallpaper-accent rim */
+:root[data-agy-theme="wallpaper"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-user-bubble-frame {
+  padding: 1px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--w-accent) 55%, transparent), var(--w-line-2));
+  border-radius: 14px;
+}
+:root[data-agy-theme="wallpaper"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-user-bubble {
+  background: var(--w-raised);
+  color: var(--w-text-max);
+  border-radius: 13px;
+  box-shadow: var(--w-specular);
+}
+:root[data-agy-theme="wallpaper"] .agy-user-bubble .inline-pill {
+  color: inherit;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 6px;
+}
+:root[data-agy-theme="wallpaper"] .agy-user-bubble .inline-pill :is(.text-foreground, .text-secondary-foreground) {
+  color: inherit;
+}
+
+/* Code blocks */
+:root[data-agy-theme="wallpaper"] [role="article"] pre > div,
+:root[data-agy-theme="wallpaper"] .agy-code {
+  border-radius: 12px;
+  background: var(--w-inset) !important;
+  border: 1px solid var(--w-line);
+  --agy-lineno: var(--w-lineno);
+}
+
+/* 40 — Composer: Floating macOS Frosted Glass Bar -------------------------- */
+:root[data-agy-theme="wallpaper"] [id="antigravity.agentSidePanelInputBox"] {
+  background: var(--w-raised) !important;
+  backdrop-filter: blur(var(--w-glass-blur)) saturate(1.45);
+  -webkit-backdrop-filter: blur(var(--w-glass-blur)) saturate(1.45);
+  border: 1px solid var(--w-line-2) !important;
+  border-radius: 16px;
+  box-shadow: var(--w-specular), 0 16px 40px -12px var(--w-shadow);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+:root[data-agy-theme="wallpaper"] [id="antigravity.agentSidePanelInputBox"]:focus-within {
+  border-color: color-mix(in srgb, var(--w-accent) 70%, var(--w-line-3)) !important;
+}
+:root[data-agy-theme="wallpaper"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .surface-composer {
+  padding: 1px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--w-accent) 48%, var(--w-line-2)), var(--w-line-2));
+  border-radius: 16px;
+  box-shadow: 0 16px 40px -12px var(--w-shadow);
+}
+:root[data-agy-theme="wallpaper"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .surface-composer:focus-within {
+  background: linear-gradient(135deg, var(--w-accent), color-mix(in srgb, var(--w-accent) 45%, var(--w-line-3)));
+}
+:root[data-agy-theme="wallpaper"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .surface-composer > .surface-composer-card {
+  background: var(--w-raised);
+  backdrop-filter: blur(var(--w-glass-blur)) saturate(1.45);
+  -webkit-backdrop-filter: blur(var(--w-glass-blur)) saturate(1.45);
+  box-shadow: var(--w-specular);
+}
+:root[data-agy-theme="wallpaper"][data-agy-battery-saver] [id="antigravity.agentSidePanelInputBox"],
+:root[data-agy-theme="wallpaper"][data-agy-battery-saver] .surface-composer > .surface-composer-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 50 — Menus, Tooltips & Overlays ------------------------------------------ */
+:root[data-agy-theme="wallpaper"] [role="menu"],
+:root[data-agy-theme="wallpaper"] .compact-tooltip,
+:root[data-agy-theme="wallpaper"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-overlay[role="menu"],
+:root[data-agy-theme="wallpaper"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-overlay:not([role="menu"]) {
+  background: var(--w-menu) !important;
+  backdrop-filter: blur(var(--w-glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--w-glass-blur)) saturate(1.4);
+  border: 1px solid var(--w-line-2) !important;
+  border-radius: 12px;
+  box-shadow: var(--w-specular), 0 18px 46px -12px var(--w-shadow-menu);
+  color: var(--w-text) !important;
+}
+
+/* 60 — Dialogs & Settings (macOS System Settings Glass) -------------------- */
+:root[data-agy-theme="wallpaper"] .settings-modal-backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+:root[data-agy-theme="wallpaper"] .agy-dialog {
+  border: 1px solid var(--w-line-2) !important;
+  border-radius: 16px !important;
+  background: var(--w-menu) !important;
+  backdrop-filter: blur(calc(var(--w-glass-blur) * 1.25)) saturate(1.45);
+  -webkit-backdrop-filter: blur(calc(var(--w-glass-blur) * 1.25)) saturate(1.45);
+  box-shadow: var(--w-specular), 0 28px 72px -16px var(--w-shadow-menu) !important;
+  color: var(--w-text) !important;
+}
+:root[data-agy-theme="wallpaper"] .settings-modal-container .bg-background {
+  background: transparent;
+}
+:root[data-agy-theme="wallpaper"] [data-testid="settings-sidebar"] {
+  border-right: 1px solid var(--w-line);
+  background: var(--w-sidebar);
+  font-family: var(--w-font-ui);
+}
+:root[data-agy-theme="wallpaper"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"] {
+  border-radius: 8px;
+  color: var(--w-text-2);
+}
+:root[data-agy-theme="wallpaper"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"]:hover {
+  background: var(--w-hover);
+  color: var(--w-text-max);
+}
+:root[data-agy-theme="wallpaper"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"].bg-sidebar-secondary {
+  background: color-mix(in srgb, var(--w-accent) 22%, var(--w-select));
+  color: var(--w-text-max);
+  font-weight: 500;
+}
+:root[data-agy-theme="wallpaper"] .agy-dialog .agy-card {
+  border: 1px solid var(--w-line);
+  border-radius: 12px;
+  background: var(--w-card);
+}
+:root[data-agy-theme="wallpaper"] .agy-dialog :is(.agy-button-sm, .agy-button-md).bg-secondary,
+:root[data-agy-theme="wallpaper"] .agy-dialog .agy-select-trigger {
+  border: 1px solid var(--w-line-2) !important;
+  border-radius: 8px !important;
+  background: var(--w-raised);
+  color: var(--w-text);
+}
+:root[data-agy-theme="wallpaper"] .agy-dialog :is(a, button:not([role])).bg-primary {
+  background: var(--w-accent);
+  color: var(--w-accent-ink);
+  border-radius: 8px !important;
+}
+:root[data-agy-theme="wallpaper"] [role="switch"].rounded-full {
+  background: var(--w-high) !important;
+  box-shadow: inset 0 0 0 1px var(--w-line-2);
+}
+:root[data-agy-theme="wallpaper"] [role="switch"].rounded-full:is([aria-checked="true"], [data-checked]) {
+  background: var(--w-accent) !important;
+  box-shadow: none;
+}
+:root[data-agy-theme="wallpaper"] [role="switch"].rounded-full:is([aria-checked="true"], [data-checked]) > span {
+  background: var(--w-accent-ink);
+}
+:root[data-agy-theme="wallpaper"] .agy-dialog :is(input.agy-field, input.bg-muted, .h-8.rounded-lg.bg-muted.border) {
+  background: var(--w-inset);
+  border-color: var(--w-line-2);
+  color: var(--w-text);
+  border-radius: 8px !important;
+}
+:root[data-agy-theme="wallpaper"] [data-testid="app-update-button"] {
+  animation: none !important;
+}
+
+/* 80 — Voice Mode & Gemini Live Harmonization ------------------------------ */
+:root[data-agy-theme="wallpaper"] [data-testid="voice-live-pill"] {
+  background: var(--w-raised) !important;
+  color: var(--w-text) !important;
+  border: 1px solid var(--w-line-2) !important;
+  border-radius: 9999px !important;
+}
+:root[data-agy-theme="wallpaper"] [data-testid="voice-picker"],
+:root[data-agy-theme="wallpaper"] [data-testid="live-docked"] {
+  background: var(--w-menu) !important;
+  backdrop-filter: blur(var(--w-glass-blur)) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(var(--w-glass-blur)) saturate(1.4) !important;
+  border: 1px solid var(--w-line-2) !important;
+  color: var(--w-text) !important;
+}
+:root[data-agy-theme="wallpaper"] [data-testid="voice-transcript-card"] {
+  background: var(--w-card) !important;
+  border: 1px solid var(--w-line) !important;
+  border-radius: 12px !important;
+}
+
+/* Battery Saver removes all backdrop blur passes in one swoop */
+:root[data-agy-theme="wallpaper"][data-agy-battery-saver] .agy-dialog,
+:root[data-agy-theme="wallpaper"][data-agy-battery-saver] [role="menu"],
+:root[data-agy-theme="wallpaper"][data-agy-battery-saver] .agy-overlay,
+:root[data-agy-theme="wallpaper"][data-agy-battery-saver] [data-testid="voice-picker"],
+:root[data-agy-theme="wallpaper"][data-agy-battery-saver] [data-testid="live-docked"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

@@ -1,0 +1,918 @@
+/* ==========================================================================
+   AGY "Matte" (v4.4) — theme for Antigravity Desktop 2.26–2.28
+
+   Idea: matte, quiet, fast. A near-black window holds one rounded panel;
+   surfaces step up in small neutral increments, 1px hairlines carry the
+   structure, and the only bright thing is the send button. No gradients,
+   blur, grain, glow, masks or looping animation. Light mode (v4.4) is the
+   same structure inverted, from the token block after 00.
+
+   Built for speed (live v3.5 measured a 122ms full style recalc vs about
+   half that for stock, plus a moving backdrop under blurred glass):
+   - Almost everything is done through the app's own tokens; the app's
+     Tailwind classes then paint the components. Few rules = cheap recalc.
+   - The handful of rules end in an id, class or single attribute: no
+     :has(), no :is()/:where() lists on the right, no universal
+     pseudo-elements (scrollbars, *::before).
+   - --background is the panel color inside the panel and the window color
+     outside it, so the app's own opaque layers (pinned user message band,
+     transcript fade, sticky sidebar titles) match their surface with no
+     workarounds.
+
+   Cascade: unlayered rules beat Tailwind v4's @layer utilities; the app
+   writes its tokens and the VS Code theme inline on <html>, so sections 01
+   and 02 use !important. Never wrap this file in @layer.
+
+   Scope: :root[data-agy-theme="matte"]; loaded by theme-host.js.
+   Earlier versions: agy-theme.v1/.v2/.v3.css.
+   ========================================================================== */
+
+
+/* 00 — Tokens: matte-tokens.css (loaded before this file) ------------------- */
+
+
+/* 01 — Bridge: app tokens (inline on <html>, hence !important) ------------ */
+:root[data-agy-theme="matte"] {
+  --background: var(--m-window) !important;   /* re-pointed to --m-panel inside the panel (10) */
+  --content: var(--m-panel) !important;
+  --foreground: var(--m-text) !important;
+  --primary: var(--m-primary) !important;
+  --primary-foreground: var(--m-primary-ink) !important;
+  --secondary: var(--m-high) !important;
+  --secondary-foreground: var(--m-text-2) !important;
+  --muted: var(--m-raised) !important;
+  --muted-foreground: var(--m-text-3) !important;
+  --placeholder: var(--m-text-3) !important;
+  --border: var(--m-line) !important;
+  --card: var(--m-raised) !important;
+  --card-border: var(--m-line-2) !important;
+  --sidebar: var(--m-window) !important;
+  --sidebar-secondary: var(--m-select) !important;
+  --sidebar-muted: var(--m-raised) !important;
+  --link: var(--m-text-max) !important;
+  --code-foreground: var(--m-text) !important;
+  --success: var(--m-success) !important;
+  --warning: var(--m-warning) !important;
+  --error: var(--m-error) !important;
+  /* find in conversation / code */
+  --editor-find-match-background: var(--m-find) !important;
+  --editor-find-current-background: var(--m-find-current) !important;
+  --editor-find-current-border: var(--m-find-border) !important;
+}
+
+:root[data-agy-theme="matte"] {
+  --font-sans: var(--m-font-ui);
+  --font-mono: var(--m-font-mono);
+  --ring: var(--m-line-3);
+  --rt-color-dark: var(--m-high);
+  --rt-color-white: var(--m-text);
+  --rt-opacity: 1;
+}
+
+:root[data-agy-theme="matte"] body {
+  --focus-ring-color: var(--m-line-3);
+}
+
+/* Code colors: the app writes its code-color setting inline on <body>
+   (hence !important); while a theme is on, the theme owns them */
+:root[data-agy-theme="matte"] .theme-dark {
+  --syntax-default-fg: #d4d4d4 !important;
+  --syntax-comment: #6e6e6e !important;
+  --syntax-punctuation: #d4d4d4 !important;
+  --syntax-operator: #d4d4d4 !important;
+  --syntax-variable: #d4d4d4 !important;
+  --syntax-keyword: #d19a66 !important;
+  --syntax-string: #a5c995 !important;
+  --syntax-attr-value: #a5c995 !important;
+  --syntax-inserted: #a5c995 !important;
+  --syntax-attr-name: #e3c98a !important;
+  --syntax-builtin: #e3c98a !important;
+  --syntax-function: #e3c98a !important;
+  --syntax-class-name: #e3c98a !important;
+  --syntax-number: #dca8a0 !important;
+  --syntax-constant: #dca8a0 !important;
+  --syntax-property: #e08b8b !important;
+  --syntax-tag: #e08b8b !important;
+  --syntax-deleted: #e08b8b !important;
+  --syntax-regex: #d9a066 !important;
+  --bg-selection: var(--m-selection) !important;
+  --bg-selection-overlay: var(--m-selection) !important;
+  --bg-cursor-line: var(--m-hover) !important;
+}
+/* The same quiet palette, dark enough for --m-inset (all 4.2:1 or more) */
+:root[data-agy-theme="matte"] .theme-light {
+  --syntax-default-fg: #24242a !important;
+  --syntax-comment: #727279 !important;
+  --syntax-punctuation: #24242a !important;
+  --syntax-operator: #24242a !important;
+  --syntax-variable: #24242a !important;
+  --syntax-keyword: #984a14 !important;
+  --syntax-string: #3d6b29 !important;
+  --syntax-attr-value: #3d6b29 !important;
+  --syntax-inserted: #3d6b29 !important;
+  --syntax-attr-name: #755600 !important;
+  --syntax-builtin: #755600 !important;
+  --syntax-function: #755600 !important;
+  --syntax-class-name: #755600 !important;
+  --syntax-number: #9c3d34 !important;
+  --syntax-constant: #9c3d34 !important;
+  --syntax-property: #a1393b !important;
+  --syntax-tag: #a1393b !important;
+  --syntax-deleted: #a1393b !important;
+  --syntax-regex: #86500a !important;
+  --bg-selection: var(--m-selection) !important;
+  --bg-selection-overlay: var(--m-selection) !important;
+  --bg-cursor-line: var(--m-hover) !important;
+}
+
+
+/* 02 — Bridge: VS Code vars (inline on <html>; One Dark = the blue cast) -- */
+:root[data-agy-theme="matte"] {
+  --vscode-foreground: var(--m-text) !important;
+  --vscode-focusBorder: var(--m-line-3) !important;
+  --vscode-textLink-foreground: var(--m-text-max) !important;
+  --vscode-textCodeBlock-background: var(--m-inset) !important;
+  --vscode-sideBar-background: var(--m-window) !important;
+  --vscode-editor-background: var(--m-inset) !important;
+  --vscode-editor-foreground: var(--m-text) !important;
+  --vscode-editor-lineHighlightBackground: var(--m-hover) !important;
+  --vscode-editor-selectionBackground: var(--m-selection) !important;
+  --vscode-editorCursor-foreground: var(--m-text-max) !important;
+  --vscode-editorLineNumber-foreground: var(--m-lineno) !important;
+  --vscode-editorLineNumber-activeForeground: var(--m-text-2) !important;
+  --vscode-editor-findMatchBackground: rgb(217 163 91 / 0.40) !important;
+  --vscode-editor-findMatchHighlightBackground: rgb(217 163 91 / 0.20) !important;
+  --vscode-editorWidget-background: var(--m-raised) !important;
+  --vscode-editorWidget-border: var(--m-line-2) !important;
+  --vscode-editorHoverWidget-background: var(--m-raised) !important;
+  --vscode-editorHoverWidget-border: var(--m-line-2) !important;
+  --vscode-input-background: var(--m-raised) !important;
+  --vscode-input-border: var(--m-line-2) !important;
+  --vscode-dropdown-background: var(--m-raised) !important;
+  --vscode-dropdown-border: var(--m-line-2) !important;
+  --vscode-button-background: var(--m-primary) !important;
+  --vscode-button-foreground: var(--m-primary-ink) !important;
+  --vscode-button-hoverBackground: var(--m-strong) !important;
+  --vscode-badge-background: var(--m-high) !important;
+  --vscode-badge-foreground: var(--m-text) !important;
+  --vscode-list-hoverBackground: var(--m-hover) !important;
+  --vscode-list-focusBackground: var(--m-select) !important;
+  --vscode-list-activeSelectionBackground: var(--m-select) !important;
+  --vscode-list-inactiveSelectionBackground: var(--m-hover) !important;
+  --vscode-scrollbarSlider-background: var(--m-scroll) !important;
+  --vscode-scrollbarSlider-hoverBackground: var(--m-scroll-2) !important;
+  --vscode-scrollbarSlider-activeBackground: var(--m-scroll-3) !important;
+  --vscode-diffEditor-insertedLineBackground: rgb(111 191 139 / 0.10) !important;
+  --vscode-diffEditor-insertedTextBackground: rgb(111 191 139 / 0.22) !important;
+  --vscode-diffEditor-removedLineBackground: rgb(224 108 108 / 0.10) !important;
+  --vscode-diffEditor-removedTextBackground: rgb(224 108 108 / 0.22) !important;
+}
+
+
+/* 03 — Base ---------------------------------------------------------------- */
+:root[data-agy-theme="matte"] body {
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--m-selection);
+}
+/* The app's ::highlight rules read the find colors crosswise (every match
+   in the "current" color): restated the right way round */
+:root[data-agy-theme="matte"] ::highlight(find-match-highlight) {
+  background-color: var(--editor-find-match-background);
+}
+:root[data-agy-theme="matte"] ::highlight(find-match-current) {
+  background-color: var(--editor-find-current-background);
+}
+
+
+/* 10 — Frame: one rounded panel in a darker window ------------------------- */
+/* Since the November update the app lays the panel out itself (.agy-sheet,
+   with --card-gap, --card-radius, --card-edge and --shell-canvas), so the
+   theme only sets those variables: the app's margins, its sidebar-closed gap
+   and its split panes keep working.
+   No outline (--card-edge is the hairline the app draws around the panel):
+   flush against the sidebar a 1px ring read as the very divider the user
+   asked to remove (live v4.0). Tone alone (#151517 on #0e0e10) marks the
+   panel; the gap lets its corners read as a card. */
+:root[data-agy-theme="matte"] .agy-inset-shell {
+  --shell-canvas: var(--m-window);
+  --card-gap: 8px;
+  --card-radius: 14px;
+  --card-edge: transparent;
+  --sash-line: var(--m-line-3);
+  --sash-glow: transparent;
+}
+/* Re-pointing --background (and Tailwind's resolved --color-background) in
+   the panel makes every bg-background / var(--background) layer inside it
+   match: the pinned user-message band, the fade above the composer, sticky
+   headers. */
+:root[data-agy-theme="matte"] .agy-sheet [data-main-content-body],
+:root[data-agy-theme="matte"] .agy-inset-shell [data-side-panel-body],
+:root[data-agy-theme="matte"] [data-testid="sidecar-iframe-slot"] {   /* a sidecar's frame is mounted over its pane, not in it */
+  --background: var(--m-panel);
+  --color-background: var(--m-panel);
+}
+:root[data-agy-theme="matte"] .agy-sheet {
+  background-image: none !important;
+}
+
+/* The right-hand pane (terminal, task output, files, Swarm): its tab strip
+   stays on the window like the conversation's title row, and the content
+   below it is a second rounded panel, a gap apart (the app joins the two
+   along a hairline). */
+:root[data-agy-theme="matte"] [data-active-tab-id] {
+  border-bottom-color: transparent;
+}
+:root[data-agy-theme="matte"] .agy-sheet[data-side-panel-docked] [data-main-content-body] {
+  --card-gap-right: calc(var(--card-gap) / 2);
+  border-radius: var(--card-radius);
+}
+:root[data-agy-theme="matte"] .agy-sheet[data-side-panel-docked] [data-side-panel-body] {
+  --card-gap-left: calc(var(--card-gap) / 2);
+  border-radius: var(--card-radius);
+}
+
+/* Inactive webview occlusion guard: prevent GPU compositor bleeding */
+div[style*="opacity: 0.005"] webview,
+div[style*="display: none"] webview,
+webview[style*="opacity: 0.005"] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
+/* 20 — Sidebar ------------------------------------------------------------- */
+/* Row hover is the app's own hover:bg-sidebar-muted: it also sets --row-bg,
+   which the action buttons' fade gradient uses, so the two always match.
+   (A separate hover color here left a lighter block behind the buttons.)
+   The action group sat 4px past the row's end; keep it inside the corners.
+   Tailwind class hook. */
+:root[data-agy-theme="matte"] [data-testid="conversation-row-sidebar"] .pl-6.justify-end {
+  right: 0;
+  border-radius: 0 8px 8px 0;
+}
+:root[data-agy-theme="matte"] [data-testid="conversation-row-sidebar"][data-selected="true"] span {
+  color: var(--m-text-max);
+}
+
+
+/* 30 — Conversation -------------------------------------------------------- */
+:root[data-agy-theme="matte"] [role="article"] h1,
+:root[data-agy-theme="matte"] [role="article"] h2,
+:root[data-agy-theme="matte"] [role="article"] h3 {
+  font-family: var(--m-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--m-text-max);
+}
+:root[data-agy-theme="matte"] [role="article"] a {
+  text-decoration: underline;
+  text-decoration-color: var(--m-line-3);
+  text-underline-offset: 3px;
+}
+:root[data-agy-theme="matte"] [role="article"] a:hover {
+  text-decoration-color: var(--m-text-2);
+}
+/* Fenced code: the block (bg-muted, the one code-tools.js marks .agy-code;
+   a pre > div before 2.31) sits darker than the panel, its hairline kept */
+:root[data-agy-theme="matte"] [role="article"] pre > div,
+:root[data-agy-theme="matte"] .agy-code {
+  border-radius: 12px;
+  background: var(--m-inset);
+  --agy-lineno: var(--m-lineno);   /* code-tools.js line numbers */
+}
+
+
+/* 40 — Composer ------------------------------------------------------------ */
+/* The shell's 1px ring is its padded background (p-px bg-card-border).
+   Focus only brightens that ring: no movement, no glow. The app's own
+   click-anywhere-to-focus is opted out for the transcript in
+   page-scripts.mjs. */
+:root[data-agy-theme="matte"] [id="antigravity.agentSidePanelInputBox"] {
+  box-shadow: 0 10px 28px -14px var(--m-shadow);
+}
+:root[data-agy-theme="matte"] [id="antigravity.agentSidePanelInputBox"]:focus-within {
+  background: var(--m-line-3);
+}
+
+
+/* 50 — Menus & tooltips ---------------------------------------------------- */
+:root[data-agy-theme="matte"] [role="menu"] {
+  border-color: var(--m-line-2);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px -12px var(--m-shadow-menu);
+}
+/* App tooltips are bg-card, the composer's color: give them their own
+   surface so "Select Model Ctrl+/" never reads as text over the input. */
+:root[data-agy-theme="matte"] .compact-tooltip {
+  border-color: var(--m-line-2);
+  background: var(--m-high);
+  color: var(--m-text-max);
+  box-shadow: 0 8px 20px -8px var(--m-shadow);
+}
+
+
+/* 05 — Antigravity's own glass layer (data-newux-theme, since the November
+   update). Its rules outrank ours, so its tokens are mapped to Matte here and the
+   surfaces it paints with literal values are restated. */
+:root[data-agy-theme="matte"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) {
+  --glass: var(--m-raised);
+  --glass-border: var(--m-line);
+  --glass-highlight: transparent;
+  --glass-shadow: none;
+  --shell: var(--m-window);
+  --onyx-frame: transparent;
+  --onyx-well: var(--m-inset);
+  --onyx-key: var(--m-high);
+  --onyx-raised: var(--m-raised);
+  --onyx-selected: var(--m-select);
+  --nux-focus-ring: var(--m-line-3);
+  --nux-chip-shadow: none;
+}
+
+/* P1 — Bubble & composer */
+:root[data-agy-theme="matte"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-user-bubble-frame {
+  padding: 1px;
+  background: var(--card-border);
+  border-radius: 12px;
+}
+:root[data-agy-theme="matte"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-user-bubble {
+  background: var(--card);
+  color: var(--m-text);
+  box-shadow: none;
+  border-radius: 11px;
+}
+:root[data-agy-theme="matte"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .surface-composer {
+  padding: 1px;
+  background: var(--card-border);
+  box-shadow: 0 10px 28px -14px var(--m-shadow);
+}
+:root[data-agy-theme="matte"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .surface-composer:focus-within {
+  background: var(--m-line-3);
+}
+:root[data-agy-theme="matte"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .surface-composer > .surface-composer-card {
+  background: var(--card);
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* P2 — Menus & Overlays */
+:root[data-agy-theme="matte"] body[data-agy-theme][data-newux-theme]:is(.dark, :not(.dark)) .agy-overlay[role="menu"] {
+  background: var(--m-raised);
+  border-radius: 12px;
+  border: 1px solid var(--m-line-2);
+  box-shadow: 0 16px 40px -12px var(--m-shadow-menu);
+  backdrop-filter: none;
+}
+
+/* 60 — Dialogs & Settings: an inspector ------------------------------------ */
+/* Not cards: Settings reads like a matte inspector. A darker index column,
+   then plain rows on the panel, ruled by hairlines, under small uppercase
+   group labels; compact 28px controls in raised gray with a hairline; the
+   switch is the one thing that turns bright. Selectors go through
+   .agy-dialog to outrank the app's glass rules (body[data-newux-theme]). */
+:root[data-agy-theme="matte"] .agy-dialog {
+  border: 1px solid var(--m-line-2) !important;
+  border-radius: 14px !important;
+  background: var(--m-panel);
+  box-shadow: 0 24px 64px -16px var(--m-shadow) !important;
+  color: var(--m-text);
+}
+:root[data-agy-theme="matte"] .settings-modal-backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+:root[data-agy-theme="matte"] .agy-dialog > button[aria-label="Close"] {
+  border-radius: 6px !important;
+  color: var(--m-text-3);
+}
+:root[data-agy-theme="matte"] .agy-dialog > button[aria-label="Close"]:hover {
+  background: var(--m-hover);
+  color: var(--m-text);
+}
+:root[data-agy-theme="matte"] .settings-modal-container .bg-background {
+  background: transparent;
+}
+
+/* index column */
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] {
+  border-right: 1px solid var(--m-line);
+  background: var(--m-window);
+  font-family: var(--m-font-ui);
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] > div:first-child {
+  gap: 1px;
+  padding: 16px 0 12px;
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] .px-4 {
+  padding: 0 18px;
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] .px-4.mt-2 {
+  margin-top: 16px;
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] :is(h1, h2) {
+  margin-bottom: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--m-text-3);
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] .mx-2 {
+  margin: 0 10px;
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"] {
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--m-text-2);
+  font-size: 13px;
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"] span {
+  color: inherit;
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"]:hover {
+  background: var(--m-hover);
+  color: var(--m-text);
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] button[data-testid^="settings-nav-item-"].bg-sidebar-secondary {
+  background: var(--m-select);
+  box-shadow: inset 2px 0 0 var(--m-primary);
+  color: var(--m-text-max);
+  font-weight: 500;
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] button.mx-4 {
+  margin: 2px 18px 0;
+  color: var(--m-text-3);
+  font-size: 12px;
+  text-decoration: none;
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] button.mx-4:hover {
+  color: var(--m-text);
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] > .border-t {
+  border-color: var(--m-line);
+}
+:root[data-agy-theme="matte"] [data-testid="settings-sidebar"] > .border-t > button > div:first-child {
+  background: var(--m-high);
+  color: var(--m-text);
+}
+
+/* page: a display-face title over a hairline, uppercase group labels */
+:root[data-agy-theme="matte"] .settings-modal-container .p-6.max-w-2xl {
+  gap: 20px;
+  padding: 30px 36px 40px;
+}
+:root[data-agy-theme="matte"] .settings-modal-container .p-6.max-w-2xl > div:first-child {
+  margin-bottom: 4px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--m-line);
+}
+:root[data-agy-theme="matte"] .settings-modal-container h2.text-2xl {
+  font-family: var(--m-font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--m-text-max);
+}
+:root[data-agy-theme="matte"] .settings-modal-container h2.text-2xl + div {
+  font-size: 13px;
+  color: var(--m-text-3);
+}
+:root[data-agy-theme="matte"] .settings-modal-container h3 {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--m-text-3);
+}
+:root[data-agy-theme="matte"] .settings-modal-container .leading-relaxed {
+  font-size: 12px;
+  color: var(--m-text-3);
+}
+
+/* rows: no box, hairlines between and around */
+:root[data-agy-theme="matte"] .agy-dialog .agy-card {
+  border: 0;
+  border-block: 1px solid var(--m-line);
+  border-radius: 0;
+  background: transparent;
+  --color-border: var(--m-line);
+}
+:root[data-agy-theme="matte"] .agy-dialog .agy-card .py-2.px-3 {
+  min-height: 52px;
+  padding: 11px 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--m-text);
+}
+:root[data-agy-theme="matte"] .agy-dialog .agy-card .text-sm {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--m-text-3);
+}
+:root[data-agy-theme="matte"] .agy-dialog .agy-card > button:hover {
+  background: var(--m-hover);
+}
+:root[data-agy-theme="matte"] .agy-dialog [data-testid="settings-row-badge"] {
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--m-high);
+  color: var(--m-text-2);
+  font-family: var(--m-font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+:root[data-agy-theme="matte"] .agy-dialog code {
+  border-color: var(--m-line);
+  border-radius: 4px;
+  background: var(--m-inset);
+  font-family: var(--m-font-mono);
+}
+
+/* controls: 28px, raised gray with a hairline, 6px corners */
+:root[data-agy-theme="matte"] .agy-dialog :is(.agy-button-sm, .agy-button-md).bg-secondary,
+:root[data-agy-theme="matte"] .agy-dialog .agy-select-trigger {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--m-line-2) !important;
+  border-radius: 6px !important;
+  background: var(--m-raised);
+  color: var(--m-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 80ms linear, border-color 80ms linear;
+}
+:root[data-agy-theme="matte"] .agy-dialog :is(.agy-button-sm, .agy-button-md).bg-secondary:hover,
+:root[data-agy-theme="matte"] .agy-dialog .agy-select-trigger:hover {
+  border-color: var(--m-line-3) !important;
+  background: var(--m-high);
+  color: var(--m-text-max);
+}
+:root[data-agy-theme="matte"] .agy-dialog .agy-select-trigger[aria-expanded="true"] {
+  border-color: var(--m-line-3) !important;
+  background: var(--m-high);
+}
+:root[data-agy-theme="matte"] .agy-dialog .agy-select-trigger svg {
+  opacity: 0.6;
+}
+:root[data-agy-theme="matte"] .agy-dialog :is(a, button:not([role])).bg-primary {
+  padding: 4px 12px;
+  border-radius: 6px !important;
+  background: var(--m-primary);
+  color: var(--m-primary-ink);
+  font-size: 12.5px;
+}
+:root[data-agy-theme="matte"] .agy-dialog :is(a, button:not([role])).bg-primary:hover {
+  background: var(--m-strong);
+}
+:root[data-agy-theme="matte"] .agy-dialog [data-testid="delete-project-button"] {
+  border: 1px solid color-mix(in srgb, var(--m-error) 55%, transparent);
+  border-radius: 6px !important;
+  background: transparent;
+  color: var(--m-error);
+}
+:root[data-agy-theme="matte"] .agy-dialog [data-testid="delete-project-button"]:hover {
+  background: color-mix(in srgb, var(--m-error) 12%, transparent);
+}
+:root[data-agy-theme="matte"] .agy-dialog :is(.agy-button-sm.text-link, button.self-start.rounded-md) {
+  color: var(--m-text-2);
+}
+:root[data-agy-theme="matte"] .agy-dialog :is(.agy-button-sm.text-link, button.self-start.rounded-md):hover {
+  background: transparent;
+  color: var(--m-text-max);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:root[data-agy-theme="matte"] .agy-dialog :is(.agy-button-icon-sm, .agy-button-icon):not(.bg-secondary) {
+  border-radius: 5px !important;
+  color: var(--m-text-3);
+}
+:root[data-agy-theme="matte"] .agy-dialog :is(.agy-button-icon-sm, .agy-button-icon):not(.bg-secondary):hover {
+  background: var(--m-hover);
+  color: var(--m-text);
+}
+/* key caps: mono, a hairline, a heavier bottom edge */
+:root[data-agy-theme="matte"] .agy-dialog .agy-button-xs.border {
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid var(--m-line-2);
+  border-bottom-width: 2px;
+  border-radius: 5px !important;
+  background: var(--m-raised);
+  color: var(--m-text);
+  font-family: var(--m-font-mono);
+  font-size: 11.5px;
+}
+:root[data-agy-theme="matte"] .agy-dialog .agy-button-xs.border:hover {
+  border-color: var(--m-line-3);
+}
+
+/* segmented control: an inset well, the chosen segment raised */
+:root[data-agy-theme="matte"] .agy-dialog [data-slot="toggle-group"] {
+  height: 30px;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--m-line) !important;
+  border-radius: 8px;
+  background: var(--m-inset) !important;
+  box-shadow: none !important;
+}
+:root[data-agy-theme="matte"] .agy-dialog [data-slot="toggle-group"] > button {
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--m-text-3) !important;
+  font-size: 12.5px;
+  box-shadow: none !important;
+}
+:root[data-agy-theme="matte"] .agy-dialog [data-slot="toggle-group"] > button:hover {
+  color: var(--m-text) !important;
+}
+:root[data-agy-theme="matte"] .agy-dialog [data-slot="toggle-group"] > button[data-pressed] {
+  background: var(--m-high) !important;
+  color: var(--m-text-max) !important;
+  box-shadow: inset 0 0 0 1px var(--m-line-2) !important;
+}
+
+/* switch: 30 x 18, gray off, the bright primary on */
+:root[data-agy-theme="matte"] [role="switch"].rounded-full {
+  width: 30px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: var(--m-high) !important;
+  box-shadow: inset 0 0 0 1px var(--m-line-2);
+}
+:root[data-agy-theme="matte"] [role="switch"].rounded-full:is([aria-checked="true"], [data-checked]) {
+  background: var(--m-primary) !important;
+  box-shadow: none;
+}
+:root[data-agy-theme="matte"] [role="switch"].rounded-full > span {
+  width: 14px;
+  height: 14px;
+  background: var(--m-text-3);
+  box-shadow: none !important;
+  transform: translateX(2px) !important;
+  transition: transform 120ms ease-out, background-color 80ms linear;
+}
+:root[data-agy-theme="matte"] [role="switch"].rounded-full:is([aria-checked="true"], [data-checked]) > span {
+  background: var(--m-primary-ink);
+  transform: translateX(14px) !important;
+}
+
+/* slider: a 2px line, a small round knob */
+:root[data-agy-theme="matte"] .agy-dialog input[type="range"] {
+  --primary: var(--m-primary);
+  --secondary: var(--m-line-2);
+  height: 2px;
+}
+:root[data-agy-theme="matte"] .agy-dialog input[type="range"]::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--m-primary);
+}
+
+/* option cards */
+:root[data-agy-theme="matte"] .agy-dialog [role="radio"].rounded-xl {
+  border: 1px solid var(--m-line-2);
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--m-text);
+}
+:root[data-agy-theme="matte"] .agy-dialog [role="radio"].rounded-xl:hover {
+  background: var(--m-hover);
+}
+:root[data-agy-theme="matte"] .agy-dialog [role="radio"].rounded-xl:is([data-checked], [aria-checked="true"]) {
+  border-color: var(--m-text-3);
+  background: var(--m-raised);
+  color: var(--m-text-max);
+}
+
+/* text fields: inset, a hairline that brightens on focus (the app's
+   layered !important utilities are steered through their variables) */
+:root[data-agy-theme="matte"] .agy-dialog :is(input.agy-field, input.bg-muted, .h-8.rounded-lg.bg-muted.border) {
+  --color-muted: var(--m-inset);
+  --color-border: var(--m-line-2);
+  border-color: var(--color-border);
+  border-radius: 6px !important;
+  background: var(--m-inset);
+  color: var(--m-text);
+  font-size: 13px !important;
+}
+:root[data-agy-theme="matte"] .agy-dialog :is(input.agy-field:focus, input.bg-muted:focus, .h-8.rounded-lg.bg-muted.border:focus-within) {
+  --color-border: var(--m-line-3);
+  outline: none;
+}
+
+/* usage rings and token bars: monochrome, status color only when low */
+:root[data-agy-theme="matte"] circle:has(+ [data-testid="quota-progress-circle"]) {
+  stroke: var(--m-high);
+  stroke-opacity: 1;
+}
+:root[data-agy-theme="matte"] .rounded-full:has(> svg [data-testid="quota-progress-circle"]) {
+  background: transparent;
+}
+:root[data-agy-theme="matte"] [data-testid="quota-progress-circle"] {
+  stroke: var(--m-text);
+}
+:root[data-agy-theme="matte"] [data-testid="quota-progress-circle"]:is(.stroke-yellow-500, .stroke-amber-500, .stroke-orange-500) {
+  stroke: var(--m-warning);
+}
+:root[data-agy-theme="matte"] [data-testid="quota-progress-circle"]:is(.stroke-red-500, .stroke-destructive) {
+  stroke: var(--m-error);
+}
+:root[data-agy-theme="matte"] .agy-dialog {
+  --chart-blue: var(--m-blue);
+  --chart-green: var(--m-success);
+  --chart-purple: var(--m-text-2);
+  --chart-yellow: var(--m-amber);
+  --chart-orange: var(--m-warning);
+  --chart-red: var(--m-error);
+}
+:root[data-agy-theme="matte"] .agy-dialog .h-2.rounded-full.bg-muted {
+  height: 4px;
+  background: var(--m-high);
+}
+:root[data-agy-theme="matte"] [data-testid="workspace-customizations-view"] .border.border-border.rounded-xl {
+  border-color: var(--m-line);
+  border-radius: 8px;
+  --color-border: var(--m-line);
+}
+:root[data-agy-theme="matte"] .agy-dialog span.rounded:is(.bg-blue-500\/10, .bg-purple-500\/10, .bg-green-500\/10, .bg-orange-500\/10) {
+  border-radius: 4px;
+  background: var(--m-high);
+  color: var(--m-text-2);
+}
+
+/* "Restart to Update": quiet, like every other control (raised gray, a
+   hairline, 6px); the app's pulses are stilled */
+:root[data-agy-theme="matte"] [data-testid="app-update-button"] {
+  animation: none !important;
+}
+:root[data-agy-theme="matte"] [data-testid="app-update-button"]:not(.w-6) {
+  width: auto;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--m-raised);
+  box-shadow: inset 0 0 0 1px var(--m-line-2);
+  color: var(--m-text-max);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+:root[data-agy-theme="matte"] [data-testid="app-update-button"]:not(.w-6):hover {
+  background: var(--m-high);
+  box-shadow: inset 0 0 0 1px var(--m-line-3);
+}
+:root[data-agy-theme="matte"] [data-testid="app-update-button"].w-6 {
+  color: var(--m-text-max);
+}
+
+/* Chips in a sent message (quotes, files, terminals): they take the bubble's
+   own ink, not the app's text colors, which are meant for the panel; a 12%
+   tint of that ink marks them, the icon and supporting parts at 80% */
+:root[data-agy-theme="matte"] .agy-user-bubble .inline-pill {
+  color: inherit;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 5px;
+}
+:root[data-agy-theme="matte"] .agy-user-bubble .inline-pill :is(.text-foreground, .text-secondary-foreground) {
+  color: inherit;
+}
+:root[data-agy-theme="matte"] .agy-user-bubble .inline-pill .text-muted-foreground {
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+/* 80 — Voice Mode & Gemini Live Harmonization */
+:root[data-agy-theme="matte"] [data-testid="voice-live-pill"] {
+  background: var(--m-raised) !important;
+  color: var(--m-text) !important;
+  border: 1px solid var(--m-line-2) !important;
+  border-radius: 9999px !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-live-pill"]:hover {
+  background: var(--m-high) !important;
+  color: var(--m-text-max) !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-start-button"] {
+  color: inherit !important;
+}
+
+/* Voice Picker Dialog */
+:root[data-agy-theme="matte"] [data-testid="voice-picker"] {
+  background: var(--m-panel) !important;
+  border: 1px solid var(--m-line-2) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 16px 40px -12px var(--m-shadow-menu) !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-picker"] [data-testid="voice-picker-close"] {
+  color: var(--m-text-2) !important;
+  border-radius: 6px !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-picker"] [data-testid="voice-picker-close"]:hover {
+  background: var(--m-hover) !important;
+  color: var(--m-text-max) !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-picker"] [data-testid="voice-picker-name"] {
+  color: var(--m-text-max) !important;
+  font-family: var(--m-font-ui) !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-picker"] .voice-picker-dot > span {
+  background: var(--m-line-3) !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-picker"] .voice-picker-dot[aria-current="true"] > span {
+  background: var(--m-primary) !important;
+  box-shadow: none !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-picker"] button[data-testid="voice-picker-use"] {
+  background: var(--m-primary) !important;
+  color: var(--m-primary-ink) !important;
+  border-radius: 10px !important;
+  font-family: var(--m-font-ui) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-picker"] button[data-testid="voice-picker-use"]:hover {
+  background: var(--m-strong) !important;
+}
+
+/* Active Voice Docked Panel */
+:root[data-agy-theme="matte"] [data-testid="live-docked"] {
+  background: var(--m-panel) !important;
+  background-image: none !important;
+  border: 1px solid var(--m-line-2) !important;
+  border-bottom: none !important;
+  border-radius: 14px 14px 0 0 !important;
+  box-shadow: 0 -8px 24px -8px var(--m-shadow) !important;
+  backdrop-filter: none !important;   /* opaque: a blur behind it was pure cost */
+}
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-end-button"],
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-call-end"] {
+  background: var(--m-error) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-mute-button"],
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-call-agent-mute"],
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-call-speed"],
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-call-collapse"] {
+  border-radius: 6px !important;
+}
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-mute-button"]:hover,
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-call-agent-mute"]:hover,
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-call-speed"]:hover,
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-call-collapse"]:hover {
+  background: var(--m-hover) !important;
+  color: var(--m-text-max) !important;
+}
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-speed-fill"] {
+  background: var(--m-text-2) !important;
+}
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="voice-speed-track"] {
+  background: var(--m-line-2) !important;
+}
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="live-lead"],
+:root[data-agy-theme="matte"] [data-testid="live-docked"] [data-testid="live-body"] {
+  color: var(--m-text) !important;
+  font-family: var(--m-font-ui) !important;
+}
+
+/* Background Glow Canvas & Ring — Subdued and quiet, zero neon glare */
+:root[data-agy-theme="matte"] [data-testid="voice-speaking-glow"] canvas {
+  opacity: 0.15 !important;
+  filter: grayscale(0.8) !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-speaking-glow"] .voice-glow-ring {
+  box-shadow: 0 0 0 1px var(--m-line-2) !important;
+}
+
+/* In-Chat Separator Marker */
+:root[data-agy-theme="matte"] [data-testid="voice-chat-marker"] {
+  color: var(--m-text-2) !important;
+  font-family: var(--m-font-ui) !important;
+}
+:root[data-agy-theme="matte"] div:has(> span [data-testid="voice-chat-marker"]) .bg-secondary,
+:root[data-agy-theme="matte"] div:has(> [data-testid="voice-chat-marker"]) .bg-secondary,
+:root[data-agy-theme="matte"] [data-testid="voice-chat-marker"] ~ div.bg-secondary {
+  background-color: var(--m-line) !important;
+}
+
+/* In-Chat Voice Transcript Card */
+:root[data-agy-theme="matte"] [data-testid="voice-transcript-card"] {
+  background: var(--m-raised) !important;
+  border: 1px solid var(--m-line-2) !important;
+  border-radius: 12px !important;
+}
+:root[data-agy-theme="matte"] [data-testid="voice-transcript-card"]:hover {
+  background: var(--m-high) !important;
+  border-color: var(--m-line-3) !important;
+}
+
+
+/* 90 — Swarm and other sidecar panes: themes/frames/matte.css. They are
+   cross-origin frames; frame-host.js loads that stylesheet inside them. */

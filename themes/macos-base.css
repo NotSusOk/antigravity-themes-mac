@@ -1,0 +1,112 @@
+/* ==========================================================================
+   AGY macOS Base Layer & GPU Wallpaper Backdrop
+   Loaded across all themes. Optimizes typography, Retina hairlines, smooth
+   120Hz scrolling, and provides the dedicated GPU-composited wallpaper stage.
+   ========================================================================== */
+
+/* Dedicated single-layer GPU-composited backdrop (zero background-attachment: fixed jank) */
+#agy-wallpaper-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  overflow: hidden;
+  background: #090b10;
+  transform: translateZ(0);
+}
+#agy-wallpaper-backdrop[hidden] {
+  display: none !important;
+}
+#agy-wallpaper-backdrop .agy-wp-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);
+  will-change: transform, filter;
+  transition: opacity 260ms ease;
+}
+#agy-wallpaper-backdrop .agy-wp-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform, filter;
+}
+#agy-wallpaper-backdrop .agy-wp-media.loaded {
+  opacity: 1;
+}
+#agy-wallpaper-backdrop .agy-wp-scrim,
+#agy-wallpaper-backdrop .agy-wp-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+
+/* Keep the app root cleanly above #agy-wallpaper-backdrop */
+:root[data-agy-wallpaper-active="true"],
+:root[data-agy-wallpaper-active="true"] body {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+:root[data-agy-wallpaper-active="true"] #root {
+  position: relative;
+  z-index: 1;
+  background-color: transparent !important;
+}
+
+/* Universal Backdrop Mode: show your custom wallpaper subtly behind ANY theme
+   (Matte, Nordic Frost, Paper, MD3E, or Antigravity Default) */
+:root[data-agy-backdrop-all] .agy-inset-shell,
+:root[data-agy-backdrop-all] .agy-sheet {
+  --shell-canvas: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+:root[data-agy-backdrop-all] .agy-sheet [data-main-content-body],
+:root[data-agy-backdrop-all] .agy-inset-shell [data-side-panel-body] {
+  background-color: color-mix(in srgb, var(--content, var(--background, #14161c)) calc(var(--w-all-themes-alpha, 0.84) * 100%), transparent) !important;
+}
+:root[data-agy-backdrop-all]:not([data-agy-battery-saver]) .agy-sheet [data-main-content-body],
+:root[data-agy-backdrop-all]:not([data-agy-battery-saver]) .agy-inset-shell [data-side-panel-body] {
+  backdrop-filter: blur(calc(var(--w-glass-blur, 18px) * 0.65));
+  -webkit-backdrop-filter: blur(calc(var(--w-glass-blur, 18px) * 0.65));
+}
+:root[data-agy-backdrop-all] [data-testid="sidebar"],
+:root[data-agy-backdrop-all] .bg-sidebar {
+  background-color: color-mix(in srgb, var(--sidebar, #0f1117) calc(var(--w-all-themes-alpha, 0.84) * 90%), transparent) !important;
+}
+:root[data-agy-backdrop-all]:not([data-agy-battery-saver]) [data-testid="sidebar"],
+:root[data-agy-backdrop-all]:not([data-agy-battery-saver]) .bg-sidebar {
+  backdrop-filter: blur(var(--w-glass-blur, 18px));
+  -webkit-backdrop-filter: blur(var(--w-glass-blur, 18px));
+}
+
+/* macOS native typography & Retina polish */
+:root[data-agy-os="macos"] {
+  --m-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --m-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  --m-font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Monaco, monospace;
+  --n-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --n-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Monaco, monospace;
+  --p-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --p-font-read: "New York", "Charter", "Iowan Old Style", Georgia, serif;
+  --p-font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+}
+:root[data-agy-os="macos"] body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Inactive webview occlusion guard: prevents macOS Metal compositor bleed-through */
+div[style*="opacity: 0.005"] webview,
+div[style*="display: none"] webview,
+webview[style*="opacity: 0.005"] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

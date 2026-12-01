@@ -1,0 +1,252 @@
+/* ==========================================================================
+   AGY "Nordic Frost" — sidecar frames (the Swarm pane)
+
+   Loaded by frame-host.js inside the plugin:// frame, after nordic-tokens.css.
+   The Nord palette on Swarm's own layout: a Polar Night panel, cards one step
+   up with a nord3 edge, Frost for what is active or about you, Aurora for
+   status. Calm and matte: no glow, no halo, nothing loops.
+   ========================================================================== */
+
+:root[data-agy-theme="nordic"] {
+  color-scheme: dark;
+  --n-warning: #ebcb8b;   /* nord13, Aurora yellow */
+
+  /* The app's tokens. It sends the window's values (--background there is
+     the window, not this panel), and the sidecar SDK writes them inline on
+     <html>: hence !important. This frame sits in the nord1 panel. */
+  --background: var(--nord1) !important;
+  --foreground: var(--nord4) !important;
+  --primary: var(--nord8) !important;
+  --primary-foreground: var(--nord0) !important;
+  --secondary: var(--nord2) !important;
+  --secondary-foreground: var(--nord5) !important;
+  --muted: var(--nord2) !important;
+  --muted-foreground: var(--n-muted) !important;
+  --placeholder: var(--n-muted) !important;
+  --card: var(--nord2) !important;
+  --card-border: var(--nord3) !important;
+  --border: var(--nord3) !important;
+  --accent: var(--nord8) !important;
+  --error: var(--nord11) !important;
+  --font-family: var(--n-font);
+  --editor-font-family: var(--n-mono) !important;
+
+  /* Swarm's own tokens */
+  --sw-bg: var(--nord1);
+  --sw-card: var(--nord2);
+  --sw-secondary: var(--nord2);
+  --sw-muted: var(--nord0);
+  --sw-fg: var(--nord6);
+  --sw-fg-2: var(--nord4);
+  --sw-fg-muted: var(--n-muted);
+  --sw-fg-faint: var(--n-muted);
+  --sw-border: var(--nord3);
+  --sw-card-border: var(--nord3);
+  --sw-primary: var(--nord8);
+  --sw-primary-fg: var(--nord0);
+  --sw-error: var(--nord11);
+  --sw-success: var(--nord14);
+  --sw-warning: var(--n-warning);
+  --sw-hover: color-mix(in srgb, var(--nord4) 7%, transparent);
+  --sw-press: color-mix(in srgb, var(--nord4) 12%, transparent);
+  --sw-ring: var(--nord8);
+  --sw-line: var(--nord3);
+  --sw-fill: color-mix(in srgb, var(--nord4) 9%, transparent);
+  --sw-field: var(--nord0);
+  --sw-font: var(--n-font);
+  --sw-mono: var(--n-mono);
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+}
+:root[data-agy-theme="nordic"][data-agy-mode="light"] {
+  color-scheme: light;
+  --n-warning: #9a6a12;
+  --primary-foreground: #ffffff !important;
+  --sw-primary-fg: #ffffff;
+  --sw-success: #4f7a3a;
+}
+
+:root[data-agy-theme="nordic"] {
+  /* The system grotesque has none of the Google Sans Flex axes Swarm sets */
+  body,
+  h1, h2, h3, .swarm-title, .o2-h, .o2-goal > b, .o2-lb b, .o2-cb b, .o2-tht b {
+    font-variation-settings: normal;
+  }
+  /* Scrollbars: Swarm styles a slim thumb (::-webkit-scrollbar), but its
+     scrollbar-width: thin on every element switches Chromium to the native
+     bar, arrow buttons and all, and those rules never apply */
+  &,
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  body {
+    background: var(--sw-bg) !important;   /* the SDK's inline body background is the window's */
+  }
+
+  /* Matte: a status dot is a dot, the skeleton a still placeholder */
+  .live-dot::after {
+    content: none;
+  }
+  .skel {
+    animation: none;
+    background: var(--sw-fill);
+  }
+
+  /* Frost marks the active tab; the rule under the tabs is the nord3 edge */
+  .tab.active {
+    color: var(--nord6);
+  }
+  .tab.active::after {
+    background: var(--nord8);
+  }
+  .tab:hover {
+    color: var(--nord6);
+  }
+
+  /* Fields are wells in Polar Night with the nord3 edge; Frost on focus */
+  .search,
+  .pane .o2-msearch {
+    border-color: var(--nord3);
+    background: var(--nord0);
+  }
+  .search:focus-within,
+  .pane .o2-msearch:focus-within {
+    border-color: var(--nord8);
+    background: var(--nord0);
+  }
+  .switch input:checked + .switch-track {
+    background: var(--nord8);
+  }
+  .switch input:checked + .switch-track::after {
+    background: var(--nord0);
+  }
+  /* The list: Chromium's customizable select (appearance: base-select)
+     draws the picker in the page, so it follows the theme (a Polar Night tile, Frost on the chosen row) */
+  .select select,
+  .select select::picker(select) {
+    appearance: base-select;
+  }
+  .select select::picker-icon {
+    display: none;   /* the wrapper draws the arrow */
+  }
+  .select select {
+    align-items: center;   /* a base-select is a flex box: its label would sit at the top */
+  }
+  .select select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid var(--nord3);
+    border-radius: 8px;
+    background: var(--nord1);
+    box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.5);
+    color: var(--nord4);
+  }
+  .select select option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--nord4);
+    font-size: 13px;
+  }
+  .select select option:is(:hover, :focus-visible) {
+    background: var(--nord2);
+    color: var(--nord6);
+    outline: none;
+  }
+  .select select option:checked {
+    background: color-mix(in srgb, var(--nord8) 18%, var(--nord1));
+    color: var(--nord8);
+    font-weight: 600;
+  }
+  .select select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    font-size: 12px;
+  }
+  .select select option:not(:checked)::checkmark {
+    display: none;
+  }
+
+  /* About you: a Frost tint. Mentions read in Frost, on no chip */
+  .feed .msg.unread-by-me {
+    background: color-mix(in srgb, var(--nord8) 10%, transparent);
+  }
+  .mention {
+    padding: 0;
+    background: none;
+    color: var(--nord8);
+  }
+  .divider {
+    color: var(--nord8);
+  }
+  .divider::after {
+    background: var(--nord3);
+  }
+
+  /* Floating things: a card with the edge and the theme's soft shadow */
+  .jump {
+    border-color: var(--nord3);
+    background: var(--nord2);
+    box-shadow: 0 4px 16px -6px rgb(0 0 0 / 0.35);
+    color: var(--nord6);
+  }
+  .jump:hover {
+    background: color-mix(in srgb, var(--nord6) 6%, var(--nord2));
+  }
+  .toast {
+    border: 1px solid var(--nord3);
+    background: var(--nord2);
+    box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.5);
+    color: var(--nord6);
+  }
+
+  /* hive.css cards: nord2 with the nord3 edge, the panel's 10px */
+  .pane .o2 {
+    --o2-card: var(--nord2);
+    --o2-border: var(--nord3);
+  }
+  .pane .o2-lead,
+  .pane .o2-card,
+  .pane .o2-goal,
+  .pane .o2-run,
+  .pane .o2-prog,
+  .pane .o2-th,
+  .pane .o2-reel {
+    border-radius: 10px;
+  }
+  .pane .o2-rundot {
+    box-shadow: none;
+  }
+  .pane .o2-mrow.bees {
+    border-radius: 8px;
+  }
+  .pane .o2-mav.bee,
+  .msg-av.bee {
+    box-shadow: inset 0 0 0 1px var(--nord3);
+  }
+
+  /* Graph: nodes are cards; the one in play is edged in Frost */
+  .graph .node-box {
+    fill: var(--nord2);
+    stroke: var(--nord3);
+  }
+  .graph .node:hover .node-box,
+  .graph .node.hot .node-box {
+    stroke: var(--nord8);
+  }
+  .graph .node.hot .node-box {
+    fill: var(--nord2);
+  }
+  .graph .edge.cur {
+    stroke: var(--nord8);
+  }
+  .graph .msg-dot {
+    fill: var(--nord8);
+  }
+}

@@ -1,0 +1,1410 @@
+/* ==========================================================================
+   AGY "Material 3 Expressive" — sidecar frames (the Swarm pane)
+
+   Loaded by frame-host.js inside the plugin:// frame, after md3e-tokens.css
+   (the same --md-sys-* tokens, seed and mode as the window). The window's
+   md3e.css never reaches a frame, and nothing here reaches the window.
+
+   Swarm is plain HTML with its own stylesheet (styles.css, hive.css): a quiet
+   monochrome board drawn from --sw-* tokens. This file maps those tokens to
+   the scheme and then restates each control as the M3 component it is:
+   primary tabs, a search bar, icon buttons, filter chips, a switch, a slider,
+   lists, filled cards, a snackbar. Structure comes from tone and shape, as in
+   the window: the only lines are the ones M3 itself draws (the tabs' divider,
+   an unselected chip's outline, the switch's track).
+
+   The Live status is the package's <md-loading-indicator> (frame-host.js).
+
+   Performance: same rules as md3e.css. Nothing loops; transitions touch only
+   color and the corner radius of small controls.
+   ========================================================================== */
+
+
+/* 00 — Helpers (md3e.css 00) and tokens ------------------------------------ */
+:root[data-agy-theme="md3e"] {
+  color-scheme: dark;
+  --md-hover: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-hover-state-layer-opacity) * 100%), transparent);
+  --md-press: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-pressed-state-layer-opacity) * 100%), transparent);
+  --md-fast: var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing);
+  --md-color-fast: var(--md-sys-motion-effect-fast-duration) var(--md-sys-motion-effect-fast-easing);
+  --md-state: 15ms linear;
+  /* a list row or card: one tone above the pane */
+  --md-row: var(--md-sys-color-surface-container);
+  --md-row-hover: var(--md-sys-color-surface-container-high);
+
+  /* The app's tokens. It sends the window's values (--background there is
+     the window, not this pane), and the sidecar SDK writes them inline on
+     <html>: hence !important. This frame sits in a surface pane. */
+  --background: var(--md-sys-color-surface) !important;
+  --foreground: var(--md-sys-color-on-surface) !important;
+  --primary: var(--md-sys-color-primary) !important;
+  --primary-foreground: var(--md-sys-color-on-primary) !important;
+  --secondary: var(--md-sys-color-surface-container-highest) !important;
+  --secondary-foreground: var(--md-sys-color-on-surface-variant) !important;
+  --muted: var(--md-sys-color-surface-container) !important;
+  --muted-foreground: var(--md-sys-color-on-surface-variant) !important;
+  --placeholder: var(--md-sys-color-on-surface-variant) !important;
+  --card: var(--md-sys-color-surface-container) !important;
+  --card-border: var(--md-sys-color-outline-variant) !important;
+  --border: var(--md-sys-color-outline-variant) !important;
+  --accent: var(--md-sys-color-primary) !important;
+  --error: var(--md-sys-color-error) !important;
+  --font-family: var(--md-sys-typescale-font-family);
+
+  /* Swarm's own tokens */
+  --sw-bg: var(--md-sys-color-surface);
+  --sw-card: var(--md-sys-color-surface-container);
+  --sw-secondary: var(--md-sys-color-surface-container-highest);
+  --sw-muted: var(--md-sys-color-surface-container);
+  --sw-fg: var(--md-sys-color-on-surface);
+  --sw-fg-2: var(--md-sys-color-on-surface-variant);
+  --sw-fg-muted: var(--md-sys-color-on-surface-variant);
+  --sw-fg-faint: var(--md-sys-color-outline);
+  --sw-border: var(--md-sys-color-outline-variant);
+  --sw-card-border: var(--md-sys-color-outline-variant);
+  --sw-primary: var(--md-sys-color-primary);
+  --sw-primary-fg: var(--md-sys-color-on-primary);
+  --sw-error: var(--md-sys-color-error);
+  /* M3 has no success or warning role: active work is tertiary (as the
+     window's diff colors), anything that needs attention is error */
+  --sw-success: var(--md-sys-color-tertiary);
+  --sw-warning: var(--md-sys-color-error);
+  --sw-hover: var(--md-hover);
+  --sw-press: var(--md-press);
+  --sw-ring: var(--md-sys-color-secondary);
+  --sw-line: var(--md-sys-color-outline-variant);
+  --sw-fill: var(--md-sys-color-surface-container-high);
+  --sw-field: var(--md-sys-color-surface-container-high);
+  --sw-font: var(--md-sys-typescale-font-family);
+  --r-sm: var(--md-sys-shape-corner-extra-small);
+  --r-md: var(--md-sys-shape-corner-small);
+  --r-lg: var(--md-sys-shape-corner-medium);
+
+}
+:root[data-agy-theme="md3e"][data-agy-mode="light"] {
+  color-scheme: light;
+}
+
+:root[data-agy-theme="md3e"] {
+  /* Roboto, at its own width: Swarm sets Google Sans Flex axes on <body>
+     and the headings (wdth 92 would condense Roboto) */
+  body,
+  h1, h2, h3, .swarm-title, .o2-h, .o2-goal > b, .o2-lb b, .o2-cb b, .o2-tht b {
+    font-variation-settings: normal;
+  }
+  /* Scrollbars: Swarm styles a slim thumb (::-webkit-scrollbar), but its
+     scrollbar-width: thin on every element switches Chromium to the native
+     bar, arrow buttons and all, and those rules never apply */
+  &,
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  body {
+    background: var(--sw-bg) !important;   /* the SDK's inline body background is the window's */
+    font: var(--md-sys-typescale-body-medium);
+    font-family: var(--sw-font) !important;
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  }
+  /* M3 focus indicator: 3px secondary, 2px out */
+  :focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+  code {
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background: var(--md-sys-color-surface-container-highest);
+  }
+  pre {
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container-highest);
+  }
+  pre code {
+    background: none;
+  }
+}
+
+
+/* 10 — Header: title, Live status, primary tabs ---------------------------- */
+:root[data-agy-theme="md3e"] {
+  /* The header's bottom rule is the tabs' divider (1dp outline-variant, full
+     width): the one line in the pane */
+  .header {
+    gap: 0;
+    padding-top: 12px;
+    border-bottom-color: var(--md-sys-color-outline-variant);
+  }
+  .header-row {
+    min-height: 32px;
+  }
+  .swarm-title {
+    font: var(--md-sys-typescale-title-medium);
+    letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  /* Live: the loading indicator at rest (frame-host.js) and a label, on no
+     container. Reconnecting runs the indicator; new posts morph it. */
+  #live {
+    height: 32px;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+    transition: color var(--md-color-fast);
+  }
+  #live.flash {
+    background: none;
+    color: var(--md-sys-color-on-surface);
+  }
+  .agy-live {
+    flex: none;
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+  /* No halo anywhere; where the component stands in, no dot either. Without
+     the component (vendor script missing) the dot stays, as an M3 small badge */
+  .live-dot::after {
+    content: none;
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--md-sys-color-primary);
+  }
+  #live.stale .live-dot {
+    background: var(--md-sys-color-error);
+  }
+  .agy-live + .live-dot {
+    display: none;
+  }
+
+  /* Primary tabs: 48dp, title-small; the active label is primary over a 3dp
+     indicator as wide as the label, round at the top. 16dp either side of a
+     label; the strip is pulled out so the first label lines up with the title */
+  .tabs {
+    gap: 0;
+    margin: 4px -16px 0;
+  }
+  .tab {
+    height: 48px;
+    padding: 0 16px;
+    gap: 8px;
+    font: var(--md-sys-typescale-title-small);
+    letter-spacing: var(--md-sys-typescale-title-small-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+    transition: color var(--md-color-fast), background-color var(--md-state);
+  }
+  .tab::after {
+    left: 16px;
+    right: 16px;
+    bottom: -1px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+  }
+  .tab:hover {
+    background: var(--md-hover);
+    color: var(--md-sys-color-on-surface);
+  }
+  .tab.active {
+    font-weight: 500;
+    color: var(--md-sys-color-primary);
+  }
+  .tab.active:hover {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    color: var(--md-sys-color-primary);
+  }
+  .tab.active::after {
+    background: var(--md-sys-color-primary);
+  }
+  .tab:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--md-sys-shape-corner-small);
+  }
+  /* How many posts and members: supporting text, not a badge (M3's badge is
+     the error color and means "new") */
+  .tab-count,
+  .tab.active .tab-count {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font: var(--md-sys-typescale-label-medium);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+    color: inherit;
+    opacity: 0.8;
+  }
+  /* What needs attention on Overview is a badge: large, 16dp, error */
+  .tab-badge {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-error);
+    font: var(--md-sys-typescale-label-small);
+    line-height: 16px;
+    color: var(--md-sys-color-on-error);
+  }
+}
+
+
+/* 20 — Board: search bar, filters ------------------------------------------ */
+:root[data-agy-theme="md3e"] {
+  .toolbar {
+    padding: 12px 0;
+  }
+  /* Scrolled content passes under an opaque bar: no rule needed */
+  .toolbar.stuck {
+    box-shadow: 0 0 0 100vmax var(--sw-bg);
+  }
+  .searchbar {
+    gap: 8px;
+  }
+  /* Search bar: surface-container-high, full corners; focus is a tone, not
+     a ring (as the window's composer) */
+  .search,
+  .pane .o2-msearch {
+    height: 40px;
+    gap: 12px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface-variant);
+    transition: background-color var(--md-color-fast);
+  }
+  .search:focus-within,
+  .pane .o2-msearch:focus-within {
+    border: 0;
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .search .icon,
+  .pane .o2-msearch .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .search input,
+  .pane .o2-msin {
+    font: var(--md-sys-typescale-body-large);
+    font-size: 14px;
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+    color: var(--md-sys-color-on-surface);
+  }
+  .search input::placeholder,
+  .pane .o2-msin::placeholder {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* Icon buttons: standard, round, a state layer; 40dp next to the search
+     bar, 32dp in the replay row */
+  /* --r is half the height: a pill at any width (the wide Play button too),
+     and a real radius for the press morph to spring from */
+  .icon-btn {
+    --r: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r);
+    color: var(--md-sys-color-on-surface-variant);
+    transition: background-color var(--md-state), border-radius var(--md-fast);
+  }
+  .icon-btn .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .icon-btn:hover {
+    background: var(--md-hover);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .icon-btn:active {
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-press);
+  }
+  .icon-btn:disabled {
+    border-radius: var(--r);
+    background: none;
+    opacity: 0.38;
+  }
+  .icon-btn.sm {
+    --r: 14px;
+    width: 28px;
+    height: 28px;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  /* Filters: a toggle. Open is the selected tonal state, squared */
+  .filter-toggle {
+    --r: 20px;
+    width: 40px;
+    height: 40px;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .filter-toggle[aria-expanded="true"] {
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  /* "a filter is set": a small badge on the icon's corner */
+  .filter-dot {
+    top: 9px;
+    right: 9px;
+    background: var(--md-sys-color-error);
+    box-shadow: none;
+  }
+
+  /* Selects: chips with a trailing arrow. Unset is the outlined chip; set
+     is the selected one (secondary-container, no outline) */
+  .select select {
+    height: 32px;
+    padding: 0 30px 0 12px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    background: transparent;
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+    transition: background-color var(--md-state);
+  }
+  .select select:hover {
+    border-color: var(--md-sys-color-outline-variant);
+    background: var(--md-hover);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .select select:focus-visible {
+    border-color: var(--md-sys-color-outline-variant);
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+  .select select.set {
+    border-color: transparent;
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .select.sm select {
+    height: 32px;
+    padding: 0 28px 0 12px;
+    font: var(--md-sys-typescale-label-large);
+  }
+  .select::after {
+    right: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  /* The list itself: an M3 menu. Chromium's customizable select
+     (appearance: base-select) draws the picker in the page, so it takes the
+     md-menu anatomy of the window's menus: surface-container-low, 16px
+     corners, level 2, scaling in from the field; 44px label-large options
+     with an 8% state layer; the chosen one a tertiary-container pill with
+     its check at the start. No script: the select keeps its own keyboard
+     and form behaviour. */
+  .select select,
+  .select select::picker(select) {
+    appearance: base-select;
+  }
+  .select select::picker-icon {
+    display: none;   /* the wrapper draws the arrow */
+  }
+  .select select {
+    align-items: center;   /* a base-select is a flex box: its label would sit at the top */
+  }
+  .select select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--md-sys-color-surface-container-low);
+    box-shadow: 0 4px 16px -2px rgb(0 0 0 / 0.5);
+    color: var(--md-sys-color-on-surface);
+    transform-origin: top center;
+    transition: opacity var(--md-color-fast), scale var(--md-fast);
+  }
+  @starting-style {
+    .select select:open::picker(select) {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+  .select select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px 0 12px;
+    border-radius: 8px;
+    background: transparent;
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-on-surface);
+    transition: background-color var(--md-state);
+  }
+  .select select option:first-of-type {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+  }
+  .select select option:last-of-type {
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+  .select select option:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+    outline: none;
+  }
+  .select select option:checked {
+    border-radius: 12px;
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+  }
+  .select select option:checked:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--md-sys-color-on-tertiary-container) 10%, var(--md-sys-color-tertiary-container));
+  }
+  .select select option::checkmark {
+    content: "";
+    order: -1;
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M389 -369 688 -668Q699 -679 714 -679Q728 -679 739 -668Q750 -657 750 -642Q750 -628 739 -617L415 -292Q404 -281 390 -281Q375 -281 364 -292L221 -435Q210 -446 210 -460Q210 -475 221 -486Q232 -497 246 -497Q261 -497 272 -486Z'/%3E%3C/svg%3E") center / 20px no-repeat;
+  }
+  .select select option:not(:checked)::checkmark {
+    display: none;
+  }
+
+  /* Switch, at three quarters of M3's 52x32: outlined track and a small
+     handle off; primary track and a full handle on */
+  .switch {
+    gap: 8px;
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .switch-track {
+    width: 40px;
+    height: 24px;
+    border: 2px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-surface-container-highest);
+    transition: background-color var(--md-color-fast), border-color var(--md-color-fast);
+  }
+  .switch-track::after {
+    left: 4px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    background: var(--md-sys-color-outline);
+    transition: translate var(--md-fast), scale var(--md-fast), background-color var(--md-color-fast);
+    will-change: translate, scale;
+  }
+  .switch:hover .switch-track::after {
+    background: var(--md-sys-color-on-surface-variant);
+  }
+  .switch input:checked + .switch-track {
+    border-color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-primary);
+  }
+  /* translate, not transform: transform comes after scale, so a move there
+     would be scaled too and push the handle past the track */
+  .switch input:checked + .switch-track::after {
+    transform: none;   /* Swarm's own translateX(10px) */
+    translate: 16px 0;
+    scale: 1.5;
+    background: var(--md-sys-color-on-primary);
+  }
+  .switch input:focus-visible + .switch-track {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+
+  /* Member and channel chips: filter chips. Shown is selected; hidden (.dim)
+     is the unselected outline */
+  .chip,
+  .channel-tab {
+    height: 32px;
+    gap: 8px;
+    padding: 0 12px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-secondary-container);
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-on-secondary-container);
+    transition: background-color var(--md-state);
+  }
+  .chip:hover,
+  .channel-tab.on:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .chip .chip-count,
+  .channel-tab .chip-count {
+    font-weight: 400;
+    color: inherit;
+    opacity: 0.8;
+  }
+  .chip.dim,
+  .channel-tab {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .chip.dim:hover,
+  .channel-tab:hover {
+    background: var(--md-hover);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .chip.dim .chip-count {
+    color: inherit;
+  }
+  .channel-tab.on {
+    background: var(--md-sys-color-secondary-container);
+    box-shadow: none;
+    font-weight: 500;
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  /* A chip row scrolls sideways under the pointer; no scrollbar under it */
+  .agents,
+  .channel-tabs {
+    gap: 8px;
+    padding-bottom: 0;
+    scrollbar-width: none;
+  }
+  .msg-channel {
+    height: 20px;
+    padding: 0 8px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-secondary-container);
+    font: var(--md-sys-typescale-label-small);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .msg-channel:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
+    color: var(--md-sys-color-on-secondary-container);
+  }
+}
+
+
+/* 30 — Board: the feed, an M3 Expressive list ------------------------------ */
+:root[data-agy-theme="md3e"] {
+  /* Posts are list items in one segmented group: a tone above the pane, 2dp
+     apart, 4dp corners inside the run and large ones at its ends. The rows
+     keep to the column (Swarm lets its hover fill hang 10px out of it). */
+  .feed .msg:not(.msg-system) {
+    column-gap: 16px;
+    margin: 2px 0 0;
+    padding: 12px 16px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background: var(--md-row);
+    transition: background-color var(--md-state);
+  }
+  .feed > .msg:first-child,
+  .feed .divider + .msg,
+  .feed .msg-system + .msg:not(.msg-system) {
+    margin-top: 0;
+    border-top-left-radius: var(--md-sys-shape-corner-large);
+    border-top-right-radius: var(--md-sys-shape-corner-large);
+  }
+  .feed > .msg:last-child,
+  .feed > .msg:has(+ .divider),
+  .feed > .msg:has(+ .msg-system) {
+    border-bottom-left-radius: var(--md-sys-shape-corner-large);
+    border-bottom-right-radius: var(--md-sys-shape-corner-large);
+  }
+  .feed .msg:not(.msg-system):hover {
+    background: var(--md-row-hover);
+  }
+  /* A post that calls on you: the selected list item */
+  .feed .msg.unread-by-me,
+  .feed .msg.unread-by-me:hover {
+    background: var(--md-sys-color-secondary-container);
+  }
+  .feed .msg.unread-by-me :is(.msg-author, .msg-body, .msg-to, .ts) {
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .feed .msg.msg-system {
+    margin: 8px 16px;
+  }
+
+  /* The bee: a leading image on a medium shape, no ring */
+  .msg-av {
+    margin-top: 0;
+  }
+  .msg-av.bee {
+    border-radius: var(--md-sys-shape-corner-small);
+    box-shadow: none;
+  }
+
+  .msg-author,
+  .feed .msg-author {
+    font: var(--md-sys-typescale-title-small);
+    letter-spacing: var(--md-sys-typescale-title-small-tracking);
+    color: var(--md-sys-color-on-surface);
+  }
+  .msg-to,
+  .msg-note {
+    font: var(--md-sys-typescale-body-small);
+    letter-spacing: var(--md-sys-typescale-body-small-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .msg-to .arrow {
+    color: var(--md-sys-color-outline);
+  }
+  .msg .ts,
+  .feed .msg .ts {
+    font: var(--md-sys-typescale-label-small);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--md-sys-typescale-label-small-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .msg-body,
+  .feed .msg-body {
+    font: var(--md-sys-typescale-body-medium);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .feed .msg-body.clamped {
+    max-height: 40px;   /* two body-medium lines */
+  }
+  .feed .msg-body.clamped.open {
+    max-height: none;
+    color: var(--md-sys-color-on-surface);
+  }
+  .md :is(h1, h2, h3, h4) {
+    font: var(--md-sys-typescale-title-small);
+    color: var(--md-sys-color-on-surface);
+  }
+  /* A mention is emphasis in the text, not a chip in it */
+  .mention {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-weight: 500;
+    color: var(--md-sys-color-primary);
+  }
+  .feed .msg.unread-by-me .mention {
+    color: inherit;
+  }
+
+  /* Show more / less: a text button */
+  .msg-more {
+    height: 32px;
+    margin: 4px 0 -4px -12px;
+    padding: 0 12px;
+    border-radius: var(--md-sys-shape-corner-full);
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-primary);
+    transition: background-color var(--md-state);
+  }
+  .msg-more:hover {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    color: var(--md-sys-color-primary);
+  }
+
+  /* "New since you last read": a labelled divider between two runs */
+  .divider {
+    margin: 16px 0 8px;
+    padding: 0 16px;
+    font: var(--md-sys-typescale-label-medium);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+    color: var(--md-sys-color-primary);
+  }
+  .divider::after {
+    background: var(--md-sys-color-outline-variant);
+  }
+
+  .feed-empty {
+    font: var(--md-sys-typescale-body-medium);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .feed-empty-title {
+    font: var(--md-sys-typescale-title-medium);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  /* Latest: a small extended FAB (primary-container, level 3) */
+  .jump {
+    height: 40px;
+    gap: 8px;
+    padding: 0 16px 0 12px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-primary-container);
+    box-shadow: var(--md-sys-elevation-level3);
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-on-primary-container);
+    transition: background-color var(--md-state), border-radius var(--md-fast);
+  }
+  .jump:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-primary-container) 8%, var(--md-sys-color-primary-container));
+  }
+  .jump:active {
+    border-radius: var(--md-sys-shape-corner-small);
+  }
+  .jump .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Snackbar */
+  .toast {
+    bottom: 24px;
+    padding: 14px 16px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background: var(--md-sys-color-inverse-surface);
+    box-shadow: var(--md-sys-elevation-level3);
+    font: var(--md-sys-typescale-body-medium);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+    color: var(--md-sys-color-inverse-on-surface);
+  }
+}
+
+
+/* 40 — Buttons, labels and Overview chrome --------------------------------- */
+:root[data-agy-theme="md3e"] {
+  /* Text button */
+  .ghost-btn {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--md-sys-shape-corner-full);
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-primary);
+    transition: background-color var(--md-state);
+  }
+  .ghost-btn:hover {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    color: var(--md-sys-color-primary);
+  }
+  .ghost-btn:active {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+  }
+  .ghost-btn.sm {
+    height: 28px;
+    padding: 0 12px;
+    font: var(--md-sys-typescale-label-medium);
+  }
+  .ghost-btn[aria-pressed="true"],
+  .feed-empty .ghost-btn {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .link-btn {
+    font-weight: 500;
+    color: var(--md-sys-color-primary);
+  }
+
+  /* Tonal buttons (hive.css's toolkit buttons), size xs: 32dp, label-large,
+     round until pressed */
+  .pane .o2-btn,
+  .pane.embedded .b,
+  .pane.embedded .b.pri {
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background: var(--md-sys-color-secondary-container);
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-on-secondary-container);
+    transition: background-color var(--md-state), border-radius var(--md-fast);
+  }
+  .pane .o2-btn:hover,
+  .pane.embedded .b:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .pane .o2-btn:active,
+  .pane.embedded .b:active {
+    border-radius: 8px;
+  }
+  .pane .o2-btn.xs,
+  .pane .o2-rh .o2-btn {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 14px;
+    font: var(--md-sys-typescale-label-medium);
+  }
+  .pane .o2-more,
+  .pane.embedded .b.ghost {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 16px;
+    background: transparent;
+    font: var(--md-sys-typescale-label-large);
+    color: var(--md-sys-color-primary);
+  }
+  .pane .o2-more:hover,
+  .pane.embedded .b.ghost:hover {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    color: var(--md-sys-color-primary);
+  }
+
+  /* Connected button group (Raw's file picker) */
+  .segmented {
+    gap: 2px;
+    padding: 0;
+    background: none;
+  }
+  .segmented button {
+    height: 32px;
+    padding: 0 16px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-surface-container);
+    font: var(--md-sys-typescale-label-large);
+    font-family: var(--sw-mono);
+    color: var(--md-sys-color-on-surface-variant);
+    transition: background-color var(--md-state), border-radius var(--md-fast);
+  }
+  .segmented button:first-child {
+    border-top-left-radius: 16px;
+    border-bottom-left-radius: 16px;
+  }
+  .segmented button:last-child,
+  .segmented button:has(+ .hidden:last-child) {
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+  }
+  .segmented button:hover {
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+  }
+  .segmented button.on {
+    border-radius: 16px;
+    background: var(--md-sys-color-secondary-container);
+    box-shadow: none;
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  /* Small labels */
+  .badge,
+  .ov-phase,
+  .ref,
+  .pane .o2-mtag,
+  .pane .o2-runph,
+  .pane .o2-wchip {
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-surface-container-highest);
+    font-family: inherit;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .ref.seq-ref {
+    font-family: var(--sw-mono);
+  }
+  button.ref:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-highest));
+    color: var(--md-sys-color-on-surface);
+  }
+  .badge.working {
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+  }
+  .badge.paused,
+  .badge.stale {
+    background: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+  }
+  .ov-h,
+  .pane .o2-glbl,
+  .pane .o2-qhdr,
+  .pane .o2-msec,
+  .pane .o2-mret {
+    font: var(--md-sys-typescale-title-small);
+    letter-spacing: var(--md-sys-typescale-title-small-tracking);
+    text-transform: none;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .ov-kind,
+  .ov-state {
+    font: var(--md-sys-typescale-label-medium);
+    text-transform: none;
+  }
+
+  /* Alerts and notices: tonal containers */
+  .ov-sys {
+    padding: 8px 12px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+  }
+  .ov-sys.error {
+    background: var(--md-sys-color-error-container);
+  }
+  .ov-sys-icon,
+  .ov-sys.error .ov-sys-icon {
+    color: var(--md-sys-color-on-error-container);
+  }
+  .ov-notice {
+    padding: 12px 16px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-row);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  /* The narrator's page keeps its frame on purpose (it marks content the
+     narrator made, not the app): an outlined card */
+  .ov-label {
+    border-color: var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) 0 0;
+  }
+  .ov-frame,
+  .ov-plain {
+    border-color: var(--md-sys-color-outline-variant);
+    border-radius: 0 0 var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
+  }
+  .ov-label.hidden + .ov-frame,
+  .ov-label.hidden ~ .ov-plain {
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+}
+
+
+/* 50 — Overview and Members (hive.css): filled cards and lists ------------- */
+:root[data-agy-theme="md3e"] {
+  /* hive.css sets its own tokens on .o2. Filled cards: the row tone and no
+     outline; with a transparent border the hairlines inside the cards go too
+     (the 1px border box stays, so nothing shifts) */
+  .pane .o2 {
+    --o2-card: var(--md-row);
+    --o2-border: transparent;
+    --o2-hover: var(--md-row-hover);
+    --o2-secondary: var(--md-sys-color-surface-container-highest);
+  }
+  .pane .o2 .o2-h {
+    font: var(--md-sys-typescale-title-small);
+    letter-spacing: var(--md-sys-typescale-title-small-tracking);
+    color: var(--md-sys-color-on-surface);
+  }
+  .pane .o2-lead,
+  .pane .o2-card,
+  .pane .o2-goal,
+  .pane .o2-run,
+  .pane .o2-prog,
+  .pane .o2-th,
+  .pane .o2-reel {
+    border-radius: var(--md-sys-shape-corner-large);
+  }
+  .pane .o2-goal,
+  .pane .o2-run,
+  .pane .o2-reel {
+    padding: 16px;
+  }
+  .pane .o2-th.done {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);   /* done: the outlined card */
+  }
+  /* Blocked or waiting on you: the card takes an error tint (a state layer
+     of error on its tone), not a red outline; its dot and label say why */
+  .pane .o2-br.blocked .o2-card,
+  .pane .o2-th.needs,
+  .pane .o2-th.blocked {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--md-sys-color-error) 10%, var(--md-row));
+  }
+  .pane .o2-ask {
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: color-mix(in srgb, var(--md-sys-color-error) 12%, transparent);
+  }
+  .pane .o2-goal > b,
+  .pane .o2-lb b {
+    font: var(--md-sys-typescale-title-medium);
+    letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  }
+  .pane .o2-cb b,
+  .pane .o2-tht b,
+  .pane .o2-runt,
+  .pane .o2-ask b {
+    font: var(--md-sys-typescale-title-small);
+    letter-spacing: var(--md-sys-typescale-title-small-tracking);
+  }
+  .pane .o2-goal > p,
+  .pane .o2-lb p,
+  .pane .o2-cb p,
+  .pane .o2-runsum,
+  .pane .o2-thg {
+    font: var(--md-sys-typescale-body-medium);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  }
+  .pane .o2-lb p {
+    white-space: nowrap;
+  }
+  /* A running dot is a dot: no halo */
+  .pane .o2-rundot {
+    box-shadow: none;
+  }
+  .pane .o2-progh:hover {
+    background: var(--md-row-hover);
+  }
+  .pane .o2-thh {
+    border-radius: var(--md-sys-shape-corner-small);
+  }
+  /* Bee tiles: a shape and a tone; selection is a primary ring */
+  .pane .o2-tile,
+  .pane .o2-tile.lg {
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+  .pane .o2-m .o2-tile {
+    box-shadow: none;
+    transition: box-shadow var(--md-state);
+  }
+  .pane .o2-m:hover .o2-tile {
+    box-shadow: 0 0 0 2px var(--md-sys-color-outline-variant);
+  }
+  .pane .o2-m.on .o2-tile {
+    box-shadow: 0 0 0 2px var(--md-sys-color-primary);
+  }
+  .pane .o2-st {
+    box-shadow: none;
+  }
+  .pane .o2-rstage {
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+  /* The onboarding sketch draws its paths in the border color */
+  .pane .o2-onb-lines path {
+    stroke: var(--md-sys-color-outline-variant);
+  }
+  .pane .o2-onb-i {
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-row);
+    box-shadow: none;
+  }
+  .pane .o2-onb-h {
+    font: var(--md-sys-typescale-title-large);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  /* Members: the same segmented list as the feed */
+  .pane .o2-mtop {
+    margin-bottom: 16px;
+  }
+  .pane .o2-mcoord {
+    margin-bottom: 16px;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .pane .o2-msec {
+    padding: 0 16px 8px;
+  }
+  .pane .o2-msec em,
+  .pane .o2-mret em {
+    font-weight: 400;
+    color: inherit;
+    opacity: 0.8;
+  }
+  .pane .o2-mrow.bees {
+    column-gap: 16px;
+    margin: 2px 0 0;
+    padding: 12px 16px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background: var(--md-row);
+    transition: background-color var(--md-state);
+  }
+  .pane .o2-mrow.bees:first-child {
+    margin-top: 0;
+    border-top-left-radius: var(--md-sys-shape-corner-large);
+    border-top-right-radius: var(--md-sys-shape-corner-large);
+  }
+  .pane .o2-mrow.bees:last-child {
+    border-bottom-left-radius: var(--md-sys-shape-corner-large);
+    border-bottom-right-radius: var(--md-sys-shape-corner-large);
+  }
+  .pane .o2-mrow.bees:hover {
+    background: var(--md-row-hover);
+  }
+  .pane .o2-mav.bee {
+    margin-top: 0;
+    border-radius: var(--md-sys-shape-corner-medium);
+    box-shadow: none;
+  }
+  /* Status: a badge on the tile's corner, cut out of the row it sits on */
+  .pane .o2-mavd {
+    box-shadow: 0 0 0 2px var(--md-row);
+  }
+  .pane .o2-mrow.bees:hover .o2-mavd {
+    box-shadow: 0 0 0 2px var(--md-row-hover);
+  }
+  .pane .o2-mauth {
+    font: var(--md-sys-typescale-title-small);
+    letter-spacing: var(--md-sys-typescale-title-small-tracking);
+    color: var(--md-sys-color-on-surface);
+  }
+  .pane .o2-mstat,
+  .pane .o2-mrole {
+    font: var(--md-sys-typescale-body-small);
+    letter-spacing: var(--md-sys-typescale-body-small-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .pane .o2-mstat.info {
+    color: var(--md-sys-color-primary);
+  }
+  .pane .o2-mstat.warn {
+    color: var(--md-sys-color-error);
+  }
+  .pane .o2-mts {
+    font: var(--md-sys-typescale-label-small);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--md-sys-typescale-label-small-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .pane .o2-mnow {
+    max-height: 40px;
+    margin-top: 4px;
+    font: var(--md-sys-typescale-body-medium);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .pane .o2-mrow:not(.working):not(.needs_you):not(.waiting_on):not(.coord) .o2-mnow {
+    max-height: 20px;
+  }
+  .pane .o2-mretgrp {
+    margin-top: 16px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .pane .o2-mret {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+  .pane .o2-mret:hover {
+    background: var(--md-hover);
+    color: var(--md-sys-color-on-surface);
+  }
+  .pane .o2-src {
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+}
+
+
+/* 60 — Graph: the replay toolbar, slider, nodes ---------------------------- */
+:root[data-agy-theme="md3e"] {
+  /* The replay controls: a docked toolbar on the row tone */
+  .player {
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-row);
+  }
+  .player-row {
+    gap: 8px;
+  }
+  .player-row.sub {
+    gap: 8px 16px;
+  }
+  .btn-group {
+    gap: 4px;
+  }
+  /* Play: the filled, wide icon button; it squares off when pressed */
+  .icon-btn.play {
+    width: 48px;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+  .icon-btn.play:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-primary) 8%, var(--md-sys-color-primary));
+    color: var(--md-sys-color-on-primary);
+  }
+  .icon-btn.play .icon {
+    width: 18px;
+    height: 18px;
+  }
+  .replay-label {
+    font: var(--md-sys-typescale-body-small);
+    letter-spacing: var(--md-sys-typescale-body-small-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .replay-label b {
+    color: var(--md-sys-color-on-surface);
+  }
+
+  /* Live in the replay row: a filter chip. On: selected, with the check */
+  .pill-btn {
+    height: 32px;
+    gap: 8px;
+    padding: 0 16px;
+    border-radius: var(--md-sys-shape-corner-small);
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+    font: var(--md-sys-typescale-label-large);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+    transition: background-color var(--md-state);
+  }
+  .pill-btn:hover {
+    background: var(--md-hover);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .pill-btn.on {
+    padding-left: 8px;
+    background: var(--md-sys-color-secondary-container);
+    box-shadow: none;
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .pill-btn.on:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
+  }
+  .pill-btn .live-dot {
+    display: none;
+  }
+  /* Material Symbols Rounded "check" (opsz 20, wght 400), as md3e-icons.css */
+  .pill-btn.on .live-dot {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 0;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M389 -369 688 -668Q699 -679 714 -679Q728 -679 739 -668Q750 -657 750 -642Q750 -628 739 -617L415 -292Q404 -281 390 -281Q375 -281 364 -292L221 -435Q210 -446 210 -460Q210 -475 221 -486Q232 -497 246 -497Q261 -497 272 -486Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* Slider (M3 Expressive, size xs): a 16dp track, primary up to the handle
+     and secondary-container after it, and a 4dp bar handle that stands off
+     the track by a gap in the toolbar's tone */
+  .slider {
+    height: 32px;
+    margin: 0 8px;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 16px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: linear-gradient(to right, var(--md-sys-color-primary) var(--pct), var(--md-sys-color-secondary-container) var(--pct));
+  }
+  .slider::-webkit-slider-thumb {
+    width: 4px;
+    height: 32px;
+    margin-top: -8px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-primary);
+    box-shadow: -4px 0 0 var(--md-row), 4px 0 0 var(--md-row);
+    transition: none;
+  }
+  .slider::-webkit-slider-thumb:hover {
+    transform: none;
+  }
+  .slider:active::-webkit-slider-thumb {
+    width: 2px;
+    box-shadow: -5px 0 0 var(--md-row), 5px 0 0 var(--md-row);
+  }
+  .slider:focus-visible {
+    outline-offset: 2px;
+    border-radius: var(--md-sys-shape-corner-small);
+  }
+
+  /* Nodes are tonal shapes; an outline only says "outsider" or "killed" */
+  .graph text {
+    font-family: var(--sw-font);
+  }
+  .graph .node-box {
+    fill: var(--md-sys-color-surface-container-high);
+    stroke: none;
+    transition: fill var(--md-color-fast);
+  }
+  .graph .node:hover .node-box {
+    fill: var(--md-sys-color-surface-container-highest);
+    stroke: none;
+  }
+  .graph .node.outsider .node-box,
+  .graph .node.killed .node-box {
+    fill: none;
+    stroke: var(--md-sys-color-outline);
+    stroke-width: 1;
+  }
+  .graph .node.hot .node-box {
+    fill: var(--md-sys-color-secondary-container);
+    stroke: none;
+  }
+  .graph .node-label {
+    font-size: 12px;
+    font-weight: 500;
+    fill: var(--md-sys-color-on-surface);
+  }
+  .graph .node.hot .node-label {
+    fill: var(--md-sys-color-on-secondary-container);
+  }
+  .graph .ring {
+    stroke: var(--md-sys-color-outline);
+  }
+  .graph .edge {
+    stroke: var(--md-sys-color-on-surface-variant);
+  }
+  .graph .edge.cur {
+    stroke: var(--md-sys-color-primary);
+  }
+  .graph .arrowhead {
+    fill: var(--md-sys-color-on-surface-variant);
+  }
+  .graph .msg-dot {
+    fill: var(--md-sys-color-primary);
+  }
+  .graph .bcast rect {
+    fill: var(--md-sys-color-tertiary-container);
+    stroke: none;
+  }
+  .graph .bcast text {
+    fill: var(--md-sys-color-on-tertiary-container);
+  }
+  .graph-legend {
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .graph-legend .lg-bcast {
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+  }
+  .replay-caption {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-row);
+  }
+}
+
+
+/* 70 — Raw, loading, empty ------------------------------------------------- */
+:root[data-agy-theme="md3e"] {
+  .raw {
+    padding: 16px;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--md-row);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .raw-meta {
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .skel {
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    animation: none;   /* nothing loops: the skeleton is a still placeholder */
+    background: var(--md-sys-color-surface-container-high);
+  }
+  .skel-tabs {
+    border-bottom-color: var(--md-sys-color-outline-variant);
+  }
+  .loading-caption {
+    font: var(--md-sys-typescale-body-small);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .empty-title {
+    font: var(--md-sys-typescale-title-medium);
+    letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+    color: var(--md-sys-color-on-surface);
+  }
+  .empty-body {
+    font: var(--md-sys-typescale-body-medium);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .empty-hint {
+    gap: 4px;
+    font: var(--md-sys-typescale-label-large);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .empty-icon .links line {
+    stroke: var(--md-sys-color-outline-variant);
+  }
+  .empty-icon .node {
+    fill: var(--md-sys-color-secondary-container);
+    stroke: none;
+  }
+}

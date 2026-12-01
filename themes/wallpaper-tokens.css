@@ -1,0 +1,105 @@
+/* ==========================================================================
+   AGY "Wallpaper Glass" — Tokens (Dark Glass + Light Frost)
+   Shared by the main window (wallpaper.css) and sidecar frames (frames/wallpaper.css).
+   Dynamic variables (--w-glass-alpha, --w-glass-blur, --w-card-blur, --w-accent,
+   --w-accent-ink) are updated live at 120fps by src/wallpaper-engine.js.
+   ========================================================================== */
+
+:root[data-agy-theme="wallpaper"] {
+  /* Dynamic defaults (overridden live by wallpaper-engine.js) */
+  --w-glass-alpha: 0.68;
+  --w-glass-blur: 18px;
+  --w-card-blur: 0px;
+  --w-accent: #7aa2f7;
+  --w-accent-ink: #0b0d12;
+
+  /* Dark Glass palette */
+  --w-base-rgb: 12 15 22;
+  --w-elev-rgb: 19 23 34;
+  --w-inset-rgb: 8 10 15;
+  --w-menu-rgb: 15 18 27;
+
+  --w-sidebar: rgb(var(--w-base-rgb) / calc(var(--w-glass-alpha) * 0.86));
+  --w-panel-tint: rgb(var(--w-base-rgb) / calc(var(--w-glass-alpha) * 0.24));
+  --w-card: rgb(var(--w-base-rgb) / calc(var(--w-glass-alpha) * 0.94));
+  --w-raised: rgb(var(--w-elev-rgb) / min(0.95, calc(var(--w-glass-alpha) + 0.12)));
+  --w-high: rgb(32 38 54 / min(0.96, calc(var(--w-glass-alpha) + 0.18)));
+  --w-inset: rgb(var(--w-inset-rgb) / min(0.96, calc(var(--w-glass-alpha) + 0.20)));
+  --w-menu: rgb(var(--w-menu-rgb) / 0.92);
+
+  /* Retina hairlines & specular highlights */
+  --w-line: rgb(255 255 255 / 0.13);
+  --w-line-2: rgb(255 255 255 / 0.20);
+  --w-line-3: rgb(255 255 255 / 0.30);
+  --w-specular: inset 0 1px 0 rgb(255 255 255 / 0.11);
+  --w-hover: rgb(255 255 255 / 0.08);
+  --w-select: rgb(255 255 255 / 0.14);
+
+  /* Crisp high-contrast text over glass */
+  --w-text-max: #ffffff;
+  --w-text: #f1f5f9;
+  --w-text-2: #cbd5e1;
+  --w-text-3: #94a3b8;
+  --w-link: color-mix(in srgb, var(--w-accent) 72%, #ffffff);
+
+  /* Status & semantic colors */
+  --w-success: #4ade80;
+  --w-warning: #fbbf24;
+  --w-error: #f87171;
+  --w-blue: #60a5fa;
+  --w-amber: #fbbf24;
+  --w-teal: #2dd4bf;
+  --w-selection: color-mix(in srgb, var(--w-accent) 32%, transparent);
+  --w-lineno: rgb(203 213 225 / 0.45);
+  --w-scroll: rgb(255 255 255 / 0.16);
+  --w-scroll-2: rgb(255 255 255 / 0.28);
+  --w-shadow: rgb(0 0 0 / 0.65);
+  --w-shadow-menu: rgb(0 0 0 / 0.78);
+
+  --w-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", system-ui, sans-serif;
+  --w-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  --w-font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Monaco, monospace;
+}
+
+/* Light Frost Glass palette (activates automatically in Light Mode or when
+   user selects "Light Frost" in Wallpaper Studio) */
+:root[data-agy-theme="wallpaper"][data-agy-surface-tint="light"] {
+  --w-base-rgb: 250 251 255;
+  --w-elev-rgb: 255 255 255;
+  --w-inset-rgb: 241 244 250;
+  --w-menu-rgb: 252 253 255;
+
+  --w-sidebar: rgb(var(--w-base-rgb) / calc(var(--w-glass-alpha) * 0.90));
+  --w-panel-tint: rgb(var(--w-base-rgb) / calc(var(--w-glass-alpha) * 0.30));
+  --w-card: rgb(var(--w-elev-rgb) / min(0.95, calc(var(--w-glass-alpha) + 0.08)));
+  --w-raised: rgb(var(--w-elev-rgb) / min(0.97, calc(var(--w-glass-alpha) + 0.16)));
+  --w-high: rgb(232 237 246 / min(0.96, calc(var(--w-glass-alpha) + 0.16)));
+  --w-inset: rgb(var(--w-inset-rgb) / min(0.96, calc(var(--w-glass-alpha) + 0.18)));
+  --w-menu: rgb(var(--w-menu-rgb) / 0.94);
+
+  --w-line: rgb(15 23 42 / 0.10);
+  --w-line-2: rgb(15 23 42 / 0.16);
+  --w-line-3: rgb(15 23 42 / 0.26);
+  --w-specular: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  --w-hover: rgb(15 23 42 / 0.055);
+  --w-select: rgb(15 23 42 / 0.10);
+
+  --w-text-max: #090d16;
+  --w-text: #161c28;
+  --w-text-2: #3b4659;
+  --w-text-3: #5b677c;
+  --w-link: color-mix(in srgb, var(--w-accent) 82%, #000000);
+
+  --w-success: #15803d;
+  --w-warning: #b45309;
+  --w-error: #dc2626;
+  --w-blue: #2563eb;
+  --w-amber: #d97706;
+  --w-teal: #0f766e;
+  --w-selection: color-mix(in srgb, var(--w-accent) 24%, transparent);
+  --w-lineno: rgb(71 85 105 / 0.55);
+  --w-scroll: rgb(15 23 42 / 0.16);
+  --w-scroll-2: rgb(15 23 42 / 0.28);
+  --w-shadow: rgb(15 23 42 / 0.18);
+  --w-shadow-menu: rgb(15 23 42 / 0.24);
+}

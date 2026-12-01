@@ -1,0 +1,76 @@
+/* ==========================================================================
+   AGY "Wallpaper Glass" — Sidecar Frames (Swarm & plugin:// panes)
+   Harmonizes with the active wallpaper's extracted accent and Dark/Light tone.
+   ========================================================================== */
+
+:root[data-agy-theme="wallpaper"] {
+  color-scheme: dark;
+  --background: var(--w-card) !important;
+  --foreground: var(--w-text) !important;
+  --primary: var(--w-accent) !important;
+  --primary-foreground: var(--w-accent-ink) !important;
+  --secondary: var(--w-raised) !important;
+  --secondary-foreground: var(--w-text-2) !important;
+  --muted: var(--w-inset) !important;
+  --muted-foreground: var(--w-text-3) !important;
+  --placeholder: var(--w-text-3) !important;
+  --card: var(--w-raised) !important;
+  --card-border: var(--w-line-2) !important;
+  --border: var(--w-line) !important;
+  --accent: var(--w-accent) !important;
+  --error: var(--w-error) !important;
+
+  /* Swarm tokens */
+  --sw-bg: var(--w-card);
+  --sw-card: var(--w-raised);
+  --sw-secondary: var(--w-high);
+  --sw-muted: var(--w-inset);
+  --sw-fg: var(--w-text);
+  --sw-fg-2: var(--w-text-2);
+  --sw-fg-muted: var(--w-text-3);
+  --sw-fg-faint: var(--w-text-3);
+  --sw-border: var(--w-line-2);
+  --sw-card-border: var(--w-line);
+  --sw-primary: var(--w-accent);
+  --sw-primary-fg: var(--w-accent-ink);
+  --sw-error: var(--w-error);
+  --sw-success: var(--w-success);
+  --sw-warning: var(--w-warning);
+  --sw-hover: var(--w-hover);
+  --sw-press: var(--w-select);
+  --sw-ring: var(--w-accent);
+  --sw-line: var(--w-line);
+  --sw-fill: var(--w-select);
+  --sw-field: var(--w-inset);
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 12px;
+}
+
+:root[data-agy-theme="wallpaper"][data-agy-surface-tint="light"] {
+  color-scheme: light;
+}
+
+:root[data-agy-theme="wallpaper"] body {
+  background: var(--sw-bg) !important;
+  color: var(--sw-fg);
+  font-family: var(--w-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-agy-theme="wallpaper"] .search,
+:root[data-agy-theme="wallpaper"] .pane .o2-msearch {
+  border-color: var(--w-line-2);
+  background: var(--w-inset);
+  border-radius: 10px;
+}
+:root[data-agy-theme="wallpaper"] .toast,
+:root[data-agy-theme="wallpaper"] .jump {
+  border: 1px solid var(--w-line-2);
+  background: var(--w-menu);
+  color: var(--w-text);
+}
+:root[data-agy-theme="wallpaper"] .pane .o2 {
+  --o2-card: var(--w-raised);
+  --o2-border: var(--w-line);
+  --o2-info: var(--w-accent);
+}

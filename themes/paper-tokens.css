@@ -1,0 +1,54 @@
+/* AGY "E-Ink / Paper" — tokens. Shared by the window (paper.css) and by
+   sidecar frames (frames/paper.css), which load no other part of the theme. */
+
+:root[data-agy-theme="paper"] {
+  /* Inverted E-Ink Dark Mode (Kindle Dark / Night Reading) */
+  --p-window:  #111111;
+  --p-panel:   #181818;
+  --p-raised:  #222222;
+  --p-high:    #2c2c2c;
+  --p-inset:   #0d0d0d;
+
+  --p-line:    #2f2f2f;
+  --p-line-2:  #444444;
+  --p-line-3:  #666666;
+  --p-hover:   #252525;
+  --p-select:  #333333;
+
+  --p-text-max: #ffffff;
+  --p-text:     #e2e2e2;
+  --p-text-2:   #9e9e9e;
+  --p-text-3:   #707070;
+
+  --p-primary:     #ffffff;
+  --p-primary-ink: #000000;
+  --p-accent:      #d4d4d4;
+
+  --p-font-ui:   -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --p-font-read: "Charter", "Georgia", "Cambria", serif;
+  --p-font-mono: "Consolas", "Courier New", monospace;
+}
+
+:root[data-agy-theme="paper"][data-agy-mode="light"] {
+  /* True E-Paper Light Mode (reMarkable / Fresh Book Page) */
+  --p-window:  #e7e7e7;
+  --p-panel:   #f6f6f6;
+  --p-raised:  #ffffff;
+  --p-high:    #ebebeb;
+  --p-inset:   #dedede;
+
+  --p-line:    #d4d4d4;
+  --p-line-2:  #bcbcbc;
+  --p-line-3:  #888888;
+  --p-hover:   #eeeeee;
+  --p-select:  #e0e0e0;
+
+  --p-text-max: #000000;
+  --p-text:     #1a1a1a;
+  --p-text-2:   #555555;
+  --p-text-3:   #777777;
+
+  --p-primary:     #000000;
+  --p-primary-ink: #ffffff;
+  --p-accent:      #222222;
+}

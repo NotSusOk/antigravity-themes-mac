@@ -1,0 +1,60 @@
+/* AGY "Nordic Frost" — tokens (the Nord palette). Shared by the window
+   (nordic.css) and by sidecar frames (frames/nordic.css), which load no
+   other part of the theme. */
+
+:root[data-agy-theme="nordic"] {
+  /* Polar Night (Dark palette) */
+  --nord0: #2e3440; /* Base background */
+  --nord1: #3b4252; /* Elevated panels */
+  --nord2: #434c5e; /* Cards & active rows */
+  --nord3: #4c566a; /* Borders & muted lines */
+
+  /* Snow Storm (Text & highlights) */
+  --nord4: #d8dee9; /* Body text */
+  --nord5: #e5e9f0; /* Elevated text */
+  --nord6: #eceff4; /* High-contrast headings */
+
+  /* Frost (Calm arctic accents - strictly matte, no neon) */
+  --nord7:  #8fbcbb; /* Sage frost */
+  --nord8:  #88c0d0; /* Glacial blue */
+  --nord9:  #81a1c1; /* Steel blue */
+  --nord10: #5e81ac; /* Deep arctic blue */
+
+  /* Aurora (Subtle indicators) */
+  --nord11: #bf616a; /* Muted red */
+  --nord12: #d08770; /* Orange */
+  --nord13: #ebcb8b; /* Yellow */
+  --nord14: #a3be8c; /* Muted green */
+  --nord15: #b48ead; /* Purple */
+
+  /* Text on a Frost fill (pressed segments, primary buttons) */
+  --n-on-frost: #2e3440;
+
+  /* Secondary text. nord3 is the palette's line color: as text on a Polar
+     Night panel it is under 1.5:1. Snow Storm toward the panel reads at 4.6:1
+     (the light block's mix: 4.9:1). */
+  --n-muted: color-mix(in srgb, var(--nord4) 70%, var(--nord1));
+
+  --n-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --n-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+:root[data-agy-theme="nordic"][data-agy-mode="light"] {
+  /* Snow Storm (Light palette) */
+  --nord0: #eceff4; /* Base background */
+  --nord1: #e5e9f0; /* Panels */
+  --nord2: #ffffff; /* Cards */
+  --nord3: #d8dee9; /* Borders */
+
+  --nord4: #434c5e; /* Body text */
+  --nord5: #3b4252; /* Text */
+  --nord6: #2e3440; /* Headings */
+
+  --nord7:  #5e81ac;
+  --nord8:  #5e81ac;
+  --nord9:  #4c566a;
+  --nord10: #434c5e;
+
+  --n-muted: color-mix(in srgb, var(--nord4) 85%, var(--nord1));
+  --n-on-frost: #ffffff;
+}

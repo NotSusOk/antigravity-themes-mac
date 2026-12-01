@@ -1,0 +1,48 @@
+{
+  "name": "antigravity-themes-mac",
+  "version": "1.0.0",
+  "description": "macOS-optimized themes and universal custom wallpaper engine (images, HEIC, live videos, macOS desktop sync, gradients, frosted glass) for Antigravity Desktop.",
+  "type": "module",
+  "bin": {
+    "antigravity-themes-mac": "bin/cli.mjs",
+    "agtm": "bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node bin/cli.mjs run",
+    "dev": "node bin/cli.mjs run --dev",
+    "install:mac": "node bin/cli.mjs install",
+    "install:sidecar": "node bin/cli.mjs install --sidecar",
+    "status": "node bin/cli.mjs status",
+    "doctor": "node bin/cli.mjs doctor",
+    "test": "node --test test/*.test.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "src/",
+    "themes/",
+    "vendor/",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "keywords": [
+    "antigravity",
+    "antigravity-themes",
+    "macos",
+    "wallpaper",
+    "custom-background",
+    "glassmorphism",
+    "live-wallpaper",
+    "theme"
+  ],
+  "license": "Apache-2.0"
+}
